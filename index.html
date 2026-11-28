@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b55">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>رحلتي إلى الله</title>
+<style>
+:root{--green:#176b55;--green2:#eaf4ef;--ink:#20312b;--muted:#718078;--line:#e1eae4;--bg:#f3f7f4;--white:#fff;--red:#a33b2b;--gold:#c59a45}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px 14px 34px}
+header{position:relative;overflow:hidden;background:linear-gradient(145deg,#104b3c,#217b60 70%,#3b9874);color:#fff;border-radius:26px;padding:27px 22px;margin:0 0 15px;box-shadow:0 12px 28px #164b3824}
+header:after{content:"☾";position:absolute;left:18px;top:4px;font-size:90px;opacity:.10}
+h1{margin:0 0 8px;font-size:27px;letter-spacing:-.4px}
+header p{margin:0;line-height:1.9;opacity:.94;font-size:14px;max-width:520px}
+nav{display:flex;gap:7px;margin:13px 0 17px;position:sticky;top:0;background:#f3f7f4ed;padding:8px 0;z-index:5;backdrop-filter:blur(12px)}
+nav button{flex:1;background:#e5eee8;color:var(--green);padding:11px 6px;font-size:13px;border-radius:13px}
+nav button.active{background:var(--green);color:#fff;box-shadow:0 4px 12px #176b5530}
+.panel,.card{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:17px;margin:13px 0;box-shadow:0 5px 18px #173e2a08}
+h2{font-size:18px;margin:0 0 15px;display:flex;align-items:center;gap:7px}
+h3{font-size:15px;margin:0 0 10px}
+label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}
+input,textarea{width:100%;border:1px solid #d5e1d9;border-radius:12px;padding:12px;font:inherit;color:var(--ink);background:#fbfdfb;outline:none;min-height:46px}
+input:focus,textarea:focus{border-color:#56a184;box-shadow:0 0 0 3px #56a18420}
+textarea{min-height:82px;resize:vertical;line-height:1.8}
+.field{margin:10px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dhikr-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.dhikr{border:1px solid var(--line);border-radius:15px;padding:13px;background:linear-gradient(145deg,#fff,#f8fbf9)}
+.dhikr .phrase{font-weight:650;line-height:1.95;margin-bottom:10px;font-size:14px}
+.counter-row{display:flex;gap:8px;align-items:center;margin-top:8px}.counter-row input{flex:1;min-width:0;text-align:center;font-size:20px;font-weight:700}.counter-row button{min-width:48px;padding:8px 12px;font-size:22px;line-height:1}
+button{border:0;border-radius:13px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:white;min-height:45px}
+button.secondary{background:var(--green2);color:var(--green)}
+button.danger{background:#fff0ed;color:var(--red)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.actions button{flex:1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#f8fbf9;border:1px solid var(--line);border-radius:15px;padding:13px}
+.stat .num{font-size:23px;color:var(--green);font-weight:850;margin-top:5px}
+.small,.hint{font-size:12px;color:var(--muted);line-height:1.85}
+.bar{height:8px;background:#eaf0ec;border-radius:20px;overflow:hidden;margin-top:10px}
+.fill{height:100%;background:linear-gradient(90deg,#217b60,#67b58d);border-radius:20px}
+.history-day{border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+.history-head{background:#f5faf7;padding:13px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.history-body{padding:14px}
+.history-body p{margin:7px 0;line-height:1.85;white-space:pre-wrap;font-size:14px}
+.pill{font-size:12px;color:var(--green);background:var(--green2);padding:5px 9px;border-radius:20px}
+[hidden]{display:none!important}
+input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-color:var(--green)}
+#save{min-width:180px}
+@media(max-width:560px){main{padding:10px 11px 28px}.dhikr-grid,.two,.cards{grid-template-columns:1fr}header{padding:23px 18px;border-radius:22px}h1{font-size:24px}nav button{font-size:12px;padding:10px 4px}.panel{padding:15px}.actions button{flex:1 1 100%}}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.focus-clock{font-size:clamp(48px,13vw,76px);font-weight:850;letter-spacing:1px;text-align:center;color:#104b3c;margin:22px 0}
+.timer-actions button{flex:1}
+.quarter-list{margin-top:16px}
+.quarter{display:grid;grid-template-columns:25px 1fr auto;align-items:center;gap:9px;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--ink);font-size:15px}
+.quarter small,.adhkar-timer small{display:block;color:var(--muted);font-size:12px}
+.adhkar-timers{display:grid;gap:10px}
+.adhkar-timer{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:15px}
+.adhkar-timer strong{font-size:14px;line-height:1.8}
+.adhkar-timer b{font-size:19px;color:var(--green);direction:ltr}
+.adhkar-timer button{font-size:12px;padding:9px 10px;min-height:39px}
+.struggle-list label{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--ink);font-size:15px}
+.struggle-list input{width:20px;min-height:20px;flex:0 0 20px}
+.note{background:#fbf8ed;color:#82764e;border-radius:14px;padding:14px;margin-top:15px;font-size:13px;line-height:1.9}
+.inline-add{display:flex;gap:9px}
+.inline-add input{flex:1;min-width:0}
+.inline-add button{flex:0 0 auto}
+.custom-item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
+.custom-item span{flex:1}
+.custom-item button{padding:7px 10px;min-height:35px}
+@media(max-width:560px){nav{overflow-x:auto}nav button{white-space:nowrap;min-width:74px}.adhkar-timer{grid-template-columns:1fr auto}.adhkar-timer button{grid-row:2}.inline-add{flex-direction:column}}
+
+
+.sport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sport-card{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fbfdfb}.group-row{display:flex;gap:8px;align-items:center;margin:8px 0}.group-row input{min-width:0;flex:1}.group-row button{padding:8px 12px;min-height:38px}.group-list{font-size:13px;color:var(--muted);line-height:1.9}.speech-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.speech-stats .stat{padding:12px}.speech-positive{border-right:4px solid #29936f}.speech-negative{border-right:4px solid #c66b5c}
+@media(max-width:560px){.sport-grid{grid-template-columns:1fr}}
+
+.daily-chart{display:flex;align-items:flex-end;gap:9px;min-height:205px;overflow-x:auto;padding:12px 2px 4px;direction:ltr}.chart-day{flex:1;min-width:34px;max-width:62px;display:flex;flex-direction:column;align-items:center;gap:7px}.stack{height:160px;width:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start;border-radius:8px 8px 3px 3px;overflow:hidden;background:#f0f3f1}.stack span{display:block;width:100%;min-height:0}.chart-day small{font-size:10px;color:var(--muted);direction:rtl}.chart-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.legend-item{display:flex;align-items:center;gap:5px;font-size:12px}.legend-dot{width:10px;height:10px;border-radius:3px}.shortfall-list{display:grid;gap:8px}.shortfall{padding:10px 12px;border-radius:12px;background:#fff2f0;color:#a33b2b;font-size:13px;line-height:1.7}.shortfall.ok{background:#eef8f1;color:#176b55}.compare-note{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>🌿 رحلتي إلى الله</h1>
+<p>مساحة لمتابعة الأذكار والقرآن والتعلّم والبرمجة والتفسير، وتسجيل إنجاز كل يوم والرجوع إلى سجلّك وقتما تحب.</p>
+</header>
+
+<nav>
+<button class="active" data-page="daily">يومي</button>
+<button data-page="struggle">مخالفة الهوى</button>
+<button data-page="review">محاسبة النفس</button>
+<button data-page="sport">الرياضة</button>
+<button data-page="speech">محاسبة الكلام</button>
+<button data-page="history">إنجازاتي</button>
+<button data-page="progress">التقدم</button>
+<button data-page="analytics">الإحصائيات</button>
+<button data-page="library">مكتبتي</button>
+<button data-page="farm">🌳 المزرعة</button>
+</nav>
+
+<section id="daily">
+
+<div class="panel">
+ <div class="section-head"><div><h2>⏱️ ساعة الطاعة</h2><p class="hint">أربعة أرباع • 15 دقيقة لكل ربع</p></div><span class="pill">تنظيم وقتك</span></div>
+ <div class="focus-clock" id="focusClock">15:00</div>
+ <div class="actions timer-actions">
+  <button id="focusStart">ابدأ</button><button class="secondary" id="focusPause">إيقاف مؤقت</button><button class="secondary" id="focusReset">إعادة</button>
+ </div>
+ <div class="hint" id="focusLabel">اختر القسم الذي ستبدأ به</div>
+ <div class="quarter-list">
+  <label class="quarter"><input type="checkbox" id="quarterQuran"> <span>تلاوة القرآن</span><small>15 دقيقة</small></label>
+  <label class="quarter"><input type="checkbox" id="quarterDhikr"> <span>الأذكار</span><small>15 دقيقة</small></label>
+  <label class="quarter"><input type="checkbox" id="quarterTafsir"> <span>قراءة تفسير القرآن</span><small>15 دقيقة</small></label>
+  <label class="quarter"><input type="checkbox" id="quarterNawafil"> <span>صلاة النوافل</span><small>15 دقيقة</small></label>
+ </div>
+ <div class="bar"><div class="fill" id="quarterProgress" style="width:0%"></div></div>
+ <p class="hint" id="quarterCount">0 من 4 أقسام مكتملة</p>
+</div>
+<div class="panel">
+ <h2>🕊️ الأذكار — خمس فترات</h2>
+ <p class="hint">ثلاث دقائق لكل ذكر. اختر الذكر ثم ابدأ المؤقت.</p>
+ <div class="adhkar-timers" id="adhkarTimers">
+  <div class="adhkar-timer"><div><strong>سبحان الله والحمد لله ولا إله إلا الله والله أكبر</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="0">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="0">إعادة 3 دقائق</button></div>
+  <div class="adhkar-timer"><div><strong>سبحان الله وبحمده، سبحان الله العظيم</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="1">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="1">إعادة 3 دقائق</button></div>
+  <div class="adhkar-timer"><div><strong>الاستغفار</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="2">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="2">إعادة 3 دقائق</button></div>
+  <div class="adhkar-timer"><div><strong>الصلاة على النبي ﷺ</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="3">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="3">إعادة 3 دقائق</button></div>
+  <div class="adhkar-timer"><div><strong>لا إله إلا الله وحده لا شريك له...</strong><small>خصص له 3 دقائق</small></div><b>03:00</b><button class="secondary" data-adhkar="4">ابدأ العدّاد</button><button class="secondary" data-reset-adhkar="4">إعادة 3 دقائق</button></div>
+ </div>
+</div>
+
+<div class="panel">
+<div class="two">
+ <div class="field"><label for="date">تاريخ الإنجاز</label><input id="date" type="date"></div>
+ <div class="field"><label for="target">الهدف لكل ذكر (اختياري)</label><input id="target" type="number" min="1" value="14500"></div>
+</div>
+<p class="hint">يمكنك تغيير الهدف. الأعداد التي تسجلها هنا تُضاف إلى إجمالي الذكر، وكل يوم تحتفظ له بسجل مستقل.</p>
+</div>
+
+<div class="panel">
+<h2>🤲 الأذكار</h2>
+<div class="dhikr-grid">
+ <div class="dhikr"><div class="phrase">سبحان الله وبحمده، سبحان الله العظيم</div><label for="dh1">عدد المرات اليوم</label><div class="counter-row"><button type="button" class="secondary" data-counter="1" data-step="-1" aria-label="إنقاص">−</button><input id="dh1" type="number" min="0" step="1" value="0" inputmode="numeric"><button type="button" data-counter="1" data-step="1" aria-label="زيادة">+</button></div></div>
+ <div class="dhikr"><div class="phrase">سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله</div><label for="dh2">عدد المرات اليوم</label><div class="counter-row"><button type="button" class="secondary" data-counter="2" data-step="-1" aria-label="إنقاص">−</button><input id="dh2" type="number" min="0" step="1" value="0" inputmode="numeric"><button type="button" data-counter="2" data-step="1" aria-label="زيادة">+</button></div></div>
+ <div class="dhikr"><div class="phrase">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</div><label for="dh3">عدد المرات اليوم</label><div class="counter-row"><button type="button" class="secondary" data-counter="3" data-step="-1" aria-label="إنقاص">−</button><input id="dh3" type="number" min="0" step="1" value="0" inputmode="numeric"><button type="button" data-counter="3" data-step="1" aria-label="زيادة">+</button></div></div>
+ <div class="dhikr"><div class="phrase">الاستغفار</div><label for="dh4">عدد المرات اليوم</label><div class="counter-row"><button type="button" class="secondary" data-counter="4" data-step="-1" aria-label="إنقاص">−</button><input id="dh4" type="number" min="0" step="1" value="0" inputmode="numeric"><button type="button" data-counter="4" data-step="1" aria-label="زيادة">+</button></div></div>
+ <div class="dhikr"><div class="phrase">الصلاة على النبي ﷺ</div><label for="dh5">عدد المرات اليوم</label><div class="counter-row"><button type="button" class="secondary" data-counter="5" data-step="-1" aria-label="إنقاص">−</button><input id="dh5" type="number" min="0" step="1" value="0" inputmode="numeric"><button type="button" data-counter="5" data-step="1" aria-label="زيادة">+</button></div></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>📖 القرآن الكريم</h2>
+<div class="two">
+ <div class="field"><label for="quranAmount">الكمية (صفحات / أجزاء / آيات)</label><input id="quranAmount" placeholder="مثال: 5 صفحات"></div>
+ <div class="field"><label for="quranTime">الوقت (اختياري)</label><input id="quranTime" placeholder="مثال: 30 دقيقة"></div>
+</div>
+<div class="field"><label for="quranNotes">السورة أو موضع القراءة وملاحظاتك</label><textarea id="quranNotes" placeholder="مثال: قرأت من سورة البقرة، من الآية ..."></textarea></div>
+</div>
+
+<div class="panel">
+<h2>💻 البرمجة</h2>
+<div class="two">
+ <div class="field"><label for="codeTime">وقت التعلّم أو التطبيق (اختياري)</label><input id="codeTime" placeholder="مثال: ساعة"></div>
+ <div class="field"><label for="codeTopic">الموضوع أو اللغة</label><input id="codeTopic" placeholder="مثال: HTML و CSS"></div>
+</div>
+<div class="field"><label for="codeNotes">ماذا أنجزت اليوم؟</label><textarea id="codeNotes" placeholder="مثال: تعلمت الجداول وأنشأت صفحة بسيطة..."></textarea></div>
+</div>
+
+<div class="panel">
+<h2>📚 التفسير</h2>
+<div class="field"><label for="tafsirTopic">السورة أو الآيات التي درست تفسيرها</label><input id="tafsirTopic" placeholder="مثال: تفسير أول 10 آيات من سورة الملك"></div>
+<div class="field"><label for="tafsirNotes">الفوائد والملاحظات</label><textarea id="tafsirNotes" placeholder="اكتب أهم ما تعلمته أو الفوائد التي تريد تذكرها..."></textarea></div>
+</div>
+
+<div class="panel">
+<h2>🌙 أعمال صالحة أخرى</h2>
+<div class="two">
+ <div class="dhikr"><h3>☀️ أذكار الصباح</h3><label><input id="morningDone" type="checkbox" style="width:auto;margin-left:6px"> أتممت أذكار الصباح</label></div>
+ <div class="dhikr"><h3>🌆 أذكار المساء</h3><label><input id="eveningDone" type="checkbox" style="width:auto;margin-left:6px"> أتممت أذكار المساء</label></div>
+</div>
+<div class="two">
+ <div class="field"><label for="charityAmount">💝 الصدقة (المبلغ أو النوع)</label><input id="charityAmount" placeholder="مثال: 20 جنيه أو صدقة طعام"></div>
+ <div class="field"><label for="charityNotes">تفاصيل الصدقة</label><input id="charityNotes" placeholder="مثال: مساعدة محتاج أو إطعام"></div>
+</div>
+<div class="two">
+ <div class="field"><label for="nawafil">🕌 النوافل (عدد الركعات)</label><input id="nawafil" type="number" min="0" step="1" placeholder="مثال: 4"></div>
+ <div class="field"><label for="qiyam">🌙 قيام الليل (عدد الركعات)</label><input id="qiyam" type="number" min="0" step="1" placeholder="مثال: 2"></div>
+</div>
+<div class="field"><label for="goodDeeds">أعمال صالحة أخرى</label><textarea id="goodDeeds" placeholder="مثال: بر الوالدين، صلة الرحم، مساعدة شخص، إماطة أذى، دعوة طيبة..."></textarea></div>
+</div>
+
+<div class="actions">
+<button id="save">حفظ إنجاز اليوم</button>
+<button class="secondary" id="clear">تفريغ الخانات</button>
+</div>
+<p class="hint">حفظ التاريخ نفسه مرة أخرى يحدّث سجل ذلك اليوم بدلًا من إنشاء سجل مكرر.</p>
+</section>
+
+
+<section id="sport" hidden>
+ <div class="panel">
+  <h2>💪 اللياقة والانضباط</h2>
+  <p class="hint">سجّل كل مجموعة بعد ما تخلصها، والتطبيق يجمع المجموعات تلقائيًا. الأهداف قابلة للتغيير.</p>
+  <div class="sport-grid">
+   <div class="sport-card"><h3>تمرين الضغط</h3><div class="two"><div class="field"><label for="pushTarget">الهدف اليومي</label><input id="pushTarget" type="number" min="1" value="50"></div><div class="field"><label for="pushGroup">عدد التكرارات بالمجموعة</label><input id="pushGroup" type="number" min="1" value="10"></div></div><div class="group-row"><button type="button" id="addPush">+ تسجيل مجموعة</button><strong id="pushTotal">0 / 50</strong></div><div id="pushGroups" class="group-list">لم تسجل مجموعات بعد</div></div>
+   <div class="sport-card"><h3>تمارين البطن</h3><div class="two"><div class="field"><label for="absTarget">الهدف اليومي</label><input id="absTarget" type="number" min="1" value="50"></div><div class="field"><label for="absGroup">عدد التكرارات بالمجموعة</label><input id="absGroup" type="number" min="1" value="10"></div></div><div class="group-row"><button type="button" id="addAbs">+ تسجيل مجموعة</button><strong id="absTotal">0 / 50</strong></div><div id="absGroups" class="group-list">لم تسجل مجموعات بعد</div></div>
+  </div>
+  <div class="sport-card" style="margin-top:12px"><h3>🏃 الجري</h3><div class="two"><div class="field"><label for="runMinutes">مدة الجري بالدقائق</label><input id="runMinutes" type="number" min="0" step="1" placeholder="مثال: 10"></div><div class="field"><label for="runNote">ملاحظة (اختياري)</label><input id="runNote" placeholder="جري خفيف أو مشي سريع"></div></div></div>
+  <div class="actions"><button id="saveSport">حفظ إنجاز الرياضة</button><button class="secondary" id="clearSport">مسح بيانات الرياضة لهذا اليوم</button></div>
+  <p class="hint">ابدأ بالتدريج، وخلي فيه أيام راحة حسب قدرتك. الجودة وأداء الحركة الصحيح أهم من الوصول للعدد بسرعة.</p>
+ </div>
+</section>
+<section id="speech" hidden>
+ <div class="panel">
+  <h2>🗣️ محاسبة الكلام</h2>
+  <p class="hint">الهدف مش إنك تمنع الكلام أو تحاسب نفسك على كل كلمة؛ الهدف تتعود تختار الكلام الطيب والنافع، وتسكت عن الغيبة والنميمة والكذب والجدال المؤذي.</p>
+  <div class="speech-stats"><div class="stat speech-positive"><div class="small">مواقف كلام نافع</div><div class="num" id="usefulCount">0</div></div><div class="stat speech-negative"><div class="small">مواقف كلام يحتاج مراجعة</div><div class="num" id="badCount">0</div></div></div>
+  <div class="field"><label for="usefulSpeech">كلام نافع قلته اليوم (عدد المواقف)</label><input id="usefulSpeech" type="number" min="0" value="0"></div>
+  <div class="field"><label for="badSpeech">مواقف أخطأت فيها بلسانك (عدد المواقف)</label><input id="badSpeech" type="number" min="0" value="0"></div>
+  <div class="field"><label for="speechGoodNotes">موقف كلام طيب أو نافع أريد تذكره</label><textarea id="speechGoodNotes" placeholder="نصيحة، إصلاح بين شخصين، ذكر الله، كلمة طيبة..."></textarea></div>
+  <div class="field"><label for="speechReview">هل صدر مني كلام أندم عليه؟ وكيف أصلح الأمر؟</label><textarea id="speechReview" placeholder="غيبة، نميمة، كذب، سخرية، جدال... وما الخطوة التي سأعملها؟"></textarea></div>
+  <div class="field"><label for="speechGoal">نية عملية للغد</label><select id="speechGoal"><option value="">اختر نية</option><option>لن أتكلم إلا بخير أو أسكت</option><option>سأتجنب الغيبة والنميمة</option><option>سأبتعد عن الجدال غير المفيد</option><option>سأكثر من الكلمة الطيبة والذكر</option><option>سأتثبت قبل نقل أي خبر</option></select></div>
+  <button id="saveSpeech" style="width:100%">حفظ محاسبة الكلام</button>
+ </div>
+</section>
+
+<section id="history" hidden>
+<div class="panel">
+<h2>🗓️ سجل الإنجازات اليومية</h2>
+<div class="field"><label for="filterDate">ابحث بتاريخ محدد (اختياري)</label><input id="filterDate" type="date"></div>
+<div class="actions"><button class="secondary" id="clearFilter">عرض كل الأيام</button></div>
+<div id="historyList"></div>
+</div>
+</section>
+
+
+<section id="struggle" hidden>
+ <div class="panel">
+  <h2>⚔️ معركة اليوم مع الهوى</h2>
+  <p class="hint">اختر ما ستجاهد نفسك فيه اليوم. يمكنك اختيار أكثر من أمر.</p>
+  <div class="struggle-list">
+   <label><input type="checkbox" id="str1"> مقاومة الاسترسال مع الأفكار السلبية المقلقة</label>
+   <label><input type="checkbox" id="str2"> مقاومة الغضب وكظم الغيظ</label>
+   <label><input type="checkbox" id="str3"> مقاومة الكسل وحب الراحة</label>
+   <label><input type="checkbox" id="str4"> ترك الجدال والكلام الذي لا فائدة منه</label>
+   <label><input type="checkbox" id="str5"> ترك شراء ما لا أحتاج إليه</label>
+   <label><input type="checkbox" id="str6"> تقليل التصفح والتعلق بالهاتف</label>
+   <label><input type="checkbox" id="str7"> مقاومة معصية أو شهوة محرمة</label>
+   <label><input type="checkbox" id="str8"> أداء واجب ثقيل على النفس</label>
+  </div>
+  <div class="note">الفكرة ليست تعذيب النفس أو قمع الخواطر التي ترد بغير اختيار؛ بل عدم الاسترسال مع الهوى المذموم، وتوجيه النفس إلى ما ينفع.</div>
+ </div>
+ <div class="panel">
+  <h2>✍️ أضف معركة خاصة بك</h2>
+  <p class="hint">اكتب أمرًا تعرف أن نفسك تميل إليه وتريد تدريبها على مقاومته.</p>
+  <div class="inline-add"><input id="customStruggle" placeholder="مثال: عدم تأجيل عمل مهم"><button id="addStruggle">إضافة</button></div>
+  <div id="customStruggleList"></div>
+ </div>
+ <div class="actions"><button id="saveStruggle">حفظ معركة اليوم</button></div>
+</section>
+
+<section id="review" hidden>
+ <div class="panel">
+  <h2>🪞 محاسبة النفس في نهاية اليوم</h2>
+  <p class="hint">اكتب بصدق، فالمقصود التعلم والاستمرار لا جلد الذات.</p>
+  <div class="field"><label for="reviewWhat">ما الذي دعتني إليه نفسي اليوم؟</label><textarea id="reviewWhat" placeholder="اكتب ما حدث..."></textarea></div>
+  <div class="field"><label for="reviewResist">كيف خالفت هواي؟ وماذا كانت النتيجة؟</label><textarea id="reviewResist" placeholder="اكتب محاولتك ونتيجتها..."></textarea></div>
+  <div class="field"><label for="reviewImprove">ما الأمر الذي أريد تحسينه غدًا؟</label><textarea id="reviewImprove" placeholder="خطوة واحدة أبدأ بها غدًا..."></textarea></div>
+  <div class="field"><label for="reviewRating">تقييم اليوم</label><select id="reviewRating"><option value="">اختر النتيجة</option><option>يوم موفق</option><option>جاهدت وقصّرت</option><option>أحتاج إلى بداية جديدة</option></select></div>
+  <button id="saveReview" style="width:100%">حفظ محاسبة اليوم</button>
+ </div>
+</section>
+
+<section id="analytics" hidden>
+<div class="panel">
+<h2>📊 مقارنة الأيام والالتزام</h2>
+<p class="hint">كل عمود يمثل يومًا، وكل لون يمثل قسمًا. ارتفاع اللون يوضح نسبة إنجاز الهدف اليومي التقديري للقسم. الأيام التي لا توجد لها بيانات تظهر كتقصير في التسجيل، وليس حكمًا على يومك.</p>
+<div class="field"><label for="analyticsRange">الفترة</label><select id="analyticsRange"><option value="7">آخر 7 أيام</option><option value="30">آخر 30 يومًا</option></select></div>
+<div id="dailyChart" class="daily-chart"></div>
+<div id="analyticsLegend" class="chart-legend"></div>
+</div>
+<div class="panel"><h2>🔎 تنبيهات تحتاج انتباهك</h2><div id="shortfallAlerts" class="shortfall-list"></div></div>
+<div class="panel"><h2>🏆 مقارنة مختصرة</h2><div id="periodCompare" class="cards"></div></div>
+<p class="hint">الأهداف الافتراضية للمقارنة: الذكر 1000 مرة، القرآن صفحة، التفسير جلسة مسجلة، البرمجة 30 دقيقة، الصدقة تسجيل أي مساهمة، والرياضة تحقيق أهداف الضغط والبطن أو تسجيل جري. يمكنك اعتبارها مؤشرات أولية وليست أحكامًا على جودة العبادة.</p>
+</section>
+<section id="library" hidden>
+ <div class="panel">
+  <h2>📚 مكتبتي</h2>
+  <p class="hint">تابع الصفحات والفصول والموضوعات والفوائد. يمكنك إضافة كتب وتصنيفات جديدة في أي وقت.</p>
+  <div id="librarySummary" class="cards"></div>
+ </div>
+ <div class="panel">
+  <h2>➕ إضافة تصنيف</h2>
+  <div class="field"><label for="newCategoryName">اسم التصنيف</label><input id="newCategoryName" placeholder="مثال: كتب شرعية"></div>
+  <button id="addCategory">إضافة التصنيف</button>
+  <div id="categoryList" class="custom-list" style="margin-top:12px"></div>
+ </div>
+ <div class="panel">
+  <h2>📖 إضافة كتاب</h2>
+  <div class="field"><label for="newBookTitle">اسم الكتاب</label><input id="newBookTitle" placeholder="اكتب اسم الكتاب"></div>
+  <div class="two">
+   <div class="field"><label for="newBookAuthor">المؤلف (اختياري)</label><input id="newBookAuthor" placeholder="اسم المؤلف"></div>
+   <div class="field"><label for="newBookCategory">التصنيف</label><select id="newBookCategory"></select></div>
+  </div>
+  <div class="two">
+   <div class="field"><label for="newBookPages">إجمالي صفحات الكتاب</label><input id="newBookPages" type="number" min="0" placeholder="مثال: 300"></div>
+   <div class="field"><label for="newBookStart">تاريخ البدء</label><input id="newBookStart" type="date"></div>
+  </div>
+  <button id="addBook">إضافة الكتاب إلى مكتبتي</button>
+ </div>
+ <div class="panel">
+  <div class="two">
+   <div class="field"><label for="libraryFilter">عرض التصنيف</label><select id="libraryFilter"><option value="all">كل التصنيفات</option></select></div>
+   <div class="field"><label for="bookStatusFilter">حالة الكتاب</label><select id="bookStatusFilter"><option value="active">كتب أقرأها</option><option value="completed">كتب مكتملة</option><option value="all">كل الكتب</option></select></div>
+  </div>
+  <div id="booksList"></div>
+ </div>
+ <div id="bookDetails" class="panel" hidden></div>
+</section>
+
+<section id="progress" hidden>
+<div class="panel">
+<h2>📊 ملخص التقدم في الأذكار</h2>
+<div id="stats" class="cards"></div>
+</div>
+<div class="panel">
+<h2>📅 إجمالي نشاطك</h2>
+<div id="activityStats" class="cards"></div>
+</div>
+</section>
+
+<section id="farm" hidden>
+ <div class="panel">
+  <h2>🌳 إدارة الأراضي</h2><p class="hint">سجّل أسماء الأراضي أولًا، ثم اختر الأرض عند تسجيل أي عمل أو مصروف.</p>
+  <div class="inline-add"><input id="farmLandName" placeholder="اسم الأرض"><button id="farmAddLand">إضافة أرض</button></div>
+  <div id="farmLands" class="custom-item"></div>
+ </div>
+ <div class="panel">
+  <h2>📦 مخزن الأسمدة والمبيدات</h2>
+  <p class="hint">سعر الوحدة يُستخدم لحساب تكلفة الكمية المصروفة. شراء المخزون لا يُضاف لتكلفة الأرض إلا عند صرفه للاستخدام.</p>
+  <div class="two"><div class="field"><label>اسم الصنف</label><input id="farmItemName" placeholder="مثال: سماد نترات أو مبيد..."></div><div class="field"><label>النوع</label><select id="farmItemType"><option value="مبيد">مبيد</option><option value="سماد">سماد</option></select></div></div>
+  <div class="two"><div class="field"><label>الكمية الحالية</label><input id="farmItemQty" type="number" min="0" step="0.01" placeholder="0"></div><div class="field"><label>وحدة القياس</label><input id="farmItemUnit" placeholder="لتر / كيلو / شيكارة"></div></div>
+  <div class="two"><div class="field"><label>سعر وحدة الشراء (جنيه)</label><input id="farmItemPrice" type="number" min="0" step="0.01" placeholder="0"></div><div class="field"><label>حد التنبيه عنده</label><input id="farmItemMin" type="number" min="0" step="0.01" placeholder="0"></div></div>
+  <button id="farmAddItem" style="width:100%">إضافة الصنف للمخزن</button><div id="farmInventory"></div>
+  <div class="note">الأصناف التي وصلت للحد الأدنى أو أقل ستظهر في قائمة «مطلوب شراؤه».</div><div id="farmNeedBuy"></div>
+ </div>
+ <div class="panel">
+  <h2>🗓️ الأعمال القادمة</h2>
+  <div class="two"><div class="field"><label>الأرض</label><select id="farmPlanLand"></select></div><div class="field"><label>نوع العمل</label><select id="farmPlanType"><option>ري</option><option>رش شجر</option><option>رش حشيش</option><option>تنظيف</option><option>تفتيح</option><option>تطعيم</option><option>عمل آخر</option></select></div></div>
+  <div class="two"><div class="field"><label>التاريخ</label><input id="farmPlanDate" type="date"></div><div class="field"><label>ملاحظات</label><input id="farmPlanNote" placeholder="تفاصيل أو تعليمات"></div></div>
+  <button id="farmAddPlan" style="width:100%">إضافة للمواعيد</button><div id="farmPlans"></div>
+ </div>
+ <div class="panel">
+  <h2>🧾 تسجيل عمل ومصروف على أرض</h2>
+  <div class="two"><div class="field"><label>الأرض</label><select id="farmLogLand"></select></div><div class="field"><label>نوع العمل</label><select id="farmLogType"><option>ري</option><option>رش شجر</option><option>رش حشيش</option><option>تنظيف</option><option>تفتيح</option><option>تطعيم</option><option>عمل آخر</option></select></div></div>
+  <div class="two"><div class="field"><label>التاريخ</label><input id="farmLogDate" type="date"></div><div class="field"><label>تكلفة العمالة (جنيه)</label><input id="farmLabor" type="number" min="0" step="0.01" value="0"></div></div>
+  <div class="two"><div class="field"><label>مصروفات أخرى / ري (جنيه)</label><input id="farmOther" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>تفاصيل العمل</label><input id="farmLogNote" placeholder="ملاحظات"></div></div>
+  <div class="two"><div class="field"><label>الصنف المصروف (اختياري)</label><select id="farmUseItem"></select></div><div class="field"><label>الكمية المستخدمة</label><input id="farmUseQty" type="number" min="0" step="0.01" value="0"></div></div>
+  <button id="farmSaveLog" style="width:100%">حفظ العمل وخصم الكمية من المخزن</button>
+  <p class="hint">لو مفيش صنف مستخدم، سيب الكمية صفر. لا يمكن صرف كمية أكبر من المتاح بالمخزن.</p>
+ </div>
+ <div class="panel"><h2>📚 سجل الأعمال والتكاليف</h2><div class="field"><label>عرض أرض محددة</label><select id="farmFilterLand"><option value="">كل الأراضي</option></select></div><div id="farmCostSummary" class="cards"></div><div id="farmLogs"></div></div>
+</section>
+
+
+<div class="actions">
+<button class="secondary" id="export">تصدير نسخة احتياطية</button>
+<button class="secondary" id="importBtn">استعادة نسخة احتياطية</button>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+<button class="danger" id="reset">مسح كل البيانات</button>
+</div>
+<p class="hint">تُحفظ بياناتك محليًا على هذا الجهاز والمتصفح. احتفظ بنسخة احتياطية من وقت لآخر، خصوصًا قبل تغيير الهاتف أو المتصفح.</p>
+</main>
+<script>
+const KEY='daily_journey_tracker_v2';
+const dhikr=[
+ ['dh1','سبحان الله وبحمده، سبحان الله العظيم'],
+ ['dh2','سبحان الله والحمد لله ولا إله إلا الله والله أكبر ولا حول ولا قوة إلا بالله'],
+ ['dh3','لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير'],
+ ['dh4','الاستغفار'],['dh5','الصلاة على النبي ﷺ']
+];
+const fields=['quranAmount','quranTime','quranNotes','codeTime','codeTopic','codeNotes','tafsirTopic','tafsirNotes','charityAmount','charityNotes','nawafil','qiyam','goodDeeds'];
+const checks=['morningDone','eveningDone'];
+const struggleChecks=['str1','str2','str3','str4','str5','str6','str7','str8'];
+const reviewFields=['reviewWhat','reviewResist','reviewImprove','reviewRating'];
+const $=id=>document.getElementById(id);
+const quarterIds=['quarterQuran','quarterDhikr','quarterTafsir','quarterNawafil'];
+let customStruggles=[];
+let state=read();
+function read(){try{return JSON.parse(localStorage.getItem(KEY))||{target:14500,days:{}}}catch(e){return {target:14500,days:{}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n){return Number(n||0).toLocaleString('ar-EG')}
+function total(id){return Object.values(state.days).reduce((a,d)=>a+(Number(d[id])||0),0)}
+function switchPage(page){
+ document.querySelectorAll('main>section[id]').forEach(s=>s.hidden=s.id!==page);
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='history')renderHistory();if(page==='progress')renderProgress();if(page==='analytics')renderAnalytics();if(page==='library')renderLibrary();
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+// المكتبة: تُحفظ داخل نفس نسخة البيانات الحالية دون تغيير مفتاح التخزين.
+function ensureLibrary(){
+ if(!state.library){
+  const today=new Date().toLocaleDateString('en-CA');
+  state.library={categories:['كتب شرعية','كتب طبية','كتب لغات','كتب برمجة وتقنية','كتب ثقافية وعامة'],books:[
+   {id:'initial_seerah',title:'كتاب السيرة النبوية',author:'',category:'كتب شرعية',totalPages:0,pagesRead:0,startDate:today,status:'active',entries:[],notes:'',pageLogs:[]},
+   {id:'initial_labs',title:'كتاب التحاليل',author:'',category:'كتب طبية',totalPages:0,pagesRead:0,startDate:today,status:'active',entries:[],notes:'',pageLogs:[]},
+   {id:'initial_hearts',title:'دواء القلوب',author:'',category:'كتب شرعية',totalPages:0,pagesRead:0,startDate:today,status:'active',entries:[],notes:'',pageLogs:[]}
+  ]};
+ }
+ if(!Array.isArray(state.library.categories)) state.library.categories=[];
+ if(!Array.isArray(state.library.books)) state.library.books=[];
+ persist();
+}
+function renderLibrary(){
+ ensureLibrary(); const lib=state.library;
+ const active=lib.books.filter(b=>b.status!=='completed'); const completed=lib.books.filter(b=>b.status==='completed');
+ const pages=lib.books.reduce((n,b)=>n+(Number(b.pagesRead)||0),0);
+ $('librarySummary').innerHTML=[['كتب نشطة',active.length],['كتب مكتملة',completed.length],['صفحات مقروءة',fmt(pages)]].map(([a,b])=>`<div class="stat"><div class="small">${a}</div><div class="num">${b}</div></div>`).join('');
+ $('newBookCategory').innerHTML=lib.categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ const filter=$('libraryFilter').value||'all';
+ $('libraryFilter').innerHTML='<option value="all">كل التصنيفات</option>'+lib.categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');$('libraryFilter').value=lib.categories.includes(filter)?filter:'all';
+ $('categoryList').innerHTML=lib.categories.map((c,i)=>`<div class="custom-item"><span>${esc(c)} <small>(${lib.books.filter(b=>b.category===c).length} كتاب)</small></span><button class="danger" data-del-category="${i}">حذف</button></div>`).join('');
+ $('categoryList').querySelectorAll('[data-del-category]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.delCategory),cat=lib.categories[i];if(lib.books.some(b=>b.category===cat)){alert('لا يمكن حذف تصنيف يحتوي على كتب. انقل كتبه إلى تصنيف آخر أولًا.');return}if(confirm('حذف التصنيف «'+cat+'»؟')){lib.categories.splice(i,1);persist();renderLibrary()}});
+ const status=$('bookStatusFilter').value||'active';
+ const shown=lib.books.filter(b=>(status==='all'||(status==='completed'?b.status==='completed':b.status!=='completed'))&&(filter==='all'||b.category===filter));
+ $('booksList').innerHTML=shown.length?shown.map(b=>{const pct=b.totalPages?Math.min(100,Math.round((b.pagesRead||0)/b.totalPages*100)):0;const done=(b.entries||[]).filter(e=>e.done).length;const count=(b.entries||[]).length;return `<div class="history-card" style="margin-top:12px"><div class="history-head"><strong>${esc(b.title)}</strong><span class="pill">${b.status==='completed'?'مكتمل':'قيد القراءة'}</span></div><div class="history-body"><p>التصنيف: ${esc(b.category||'بدون تصنيف')} ${b.author?' • المؤلف: '+esc(b.author):''}</p><p>الصفحات: ${fmt(b.pagesRead||0)} من ${b.totalPages?fmt(b.totalPages):'غير محدد'} • الفصول والموضوعات: ${done} من ${count}</p><div class="bar"><div class="fill" style="width:${pct}%"></div></div><div class="actions"><button data-open-book="${esc(b.id)}">فتح الكتاب</button><button class="secondary" data-toggle-book="${esc(b.id)}">${b.status==='completed'?'إعادة إلى قيد القراءة':'إنهاء الكتاب'}</button><button class="danger" data-delete-book="${esc(b.id)}">حذف</button></div></div></div>`}).join(''):'<p class="hint">لا توجد كتب في هذا العرض. أضف كتابًا جديدًا من النموذج أعلاه.</p>';
+ $('booksList').querySelectorAll('[data-open-book]').forEach(x=>x.onclick=()=>openBook(x.dataset.openBook));
+ $('booksList').querySelectorAll('[data-toggle-book]').forEach(x=>x.onclick=()=>{const b=lib.books.find(z=>z.id===x.dataset.toggleBook);if(!b)return;b.status=b.status==='completed'?'active':'completed';persist();renderLibrary()});
+ $('booksList').querySelectorAll('[data-delete-book]').forEach(x=>x.onclick=()=>{if(confirm('حذف هذا الكتاب وكل تسجيلاته؟')){lib.books=lib.books.filter(z=>z.id!==x.dataset.deleteBook);$('bookDetails').hidden=true;persist();renderLibrary()}});
+}
+function openBook(id){
+ const b=state.library.books.find(x=>x.id===id);if(!b)return;const host=$('bookDetails');host.hidden=false;
+ const entries=b.entries||[];const pct=b.totalPages?Math.min(100,Math.round((b.pagesRead||0)/b.totalPages*100)):0;
+ host.innerHTML=`<div class="section-head"><div><h2>📘 ${esc(b.title)}</h2><p class="hint">${esc(b.category||'')} ${b.author?'• '+esc(b.author):''}</p></div><span class="pill">${pct}% صفحات</span></div>
+ <div class="two"><div class="field"><label>إجمالي الصفحات</label><input id="editTotalPages" type="number" min="0" value="${Number(b.totalPages)||0}"></div><div class="field"><label>الصفحات التي قرأتها</label><input id="editPagesRead" type="number" min="0" value="${Number(b.pagesRead)||0}"></div></div>
+ <div class="bar"><div class="fill" style="width:${pct}%"></div></div><button id="saveBookPages">حفظ بيانات الصفحات</button>
+ <h3 style="margin-top:22px">تسجيل قراءة جديدة</h3><div class="two"><div class="field"><label>من صفحة</label><input id="pageFrom" type="number" min="1"></div><div class="field"><label>إلى صفحة</label><input id="pageTo" type="number" min="1"></div></div><div class="field"><label>ملاحظات القراءة (اختياري)</label><textarea id="pageNote" rows="2" placeholder="ماذا قرأت أو استفدت؟"></textarea></div><button id="addPageLog">تسجيل الصفحات</button>
+ <h3 style="margin-top:22px">الفصول والموضوعات</h3><div class="field"><label>اسم الفصل أو الموضوع</label><input id="entryTitle" placeholder="مثال: نشأة علم التحاليل"></div><div class="field"><label>نوع التسجيل</label><select id="entryType"><option value="فصل">فصل</option><option value="موضوع">موضوع</option></select></div><button id="addBookEntry">إضافة فصل أو موضوع</button>
+ <div id="bookEntries">${entries.length?entries.map((e,i)=>`<div class="custom-item"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-entry-done="${i}" ${e.done?'checked':''}> <span>${esc(e.type)}: ${esc(e.title)}</span></label><button class="danger" data-entry-delete="${i}">حذف</button></div>${e.note?`<p class="hint">${esc(e.note)}</p>`:''}`).join(''):'<p class="hint">لم تضف فصولًا أو موضوعات بعد.</p>'}</div>
+ <h3 style="margin-top:22px">ملخصات وفوائد الكتاب</h3><div class="field"><label>ملاحظاتك وفوائدك</label><textarea id="bookNotes" rows="5" placeholder="اكتب الملخصات والفوائد التي تريد الرجوع إليها">${esc(b.notes||'')}</textarea></div><button id="saveBookNotes">حفظ الملخصات</button><button class="secondary" id="closeBookDetails" style="margin-top:8px">إغلاق تفاصيل الكتاب</button>`;
+ $('saveBookPages').onclick=()=>{const total=Math.max(0,Math.floor(Number($('editTotalPages').value)||0)),read=Math.max(0,Math.floor(Number($('editPagesRead').value)||0));if(total&&read>total){alert('عدد الصفحات المقروءة لا يمكن أن يتجاوز إجمالي صفحات الكتاب.');return}b.totalPages=total;b.pagesRead=read;persist();renderLibrary();openBook(id)};
+ $('addPageLog').onclick=()=>{const from=Math.floor(Number($('pageFrom').value)),to=Math.floor(Number($('pageTo').value));if(!Number.isInteger(from)||!Number.isInteger(to)||from<1||to<from){alert('أدخل نطاق صفحات صحيحًا.');return}const amount=to-from+1;if(b.totalPages&&to>b.totalPages){alert('رقم الصفحة يتجاوز إجمالي صفحات الكتاب.');return}b.pagesRead=(Number(b.pagesRead)||0)+amount;if(b.totalPages&&b.pagesRead>b.totalPages)b.pagesRead=b.totalPages;b.pageLogs=b.pageLogs||[];b.pageLogs.push({date:new Date().toLocaleDateString('en-CA'),from,to,note:$('pageNote').value.trim()});persist();renderLibrary();openBook(id)};
+ $('addBookEntry').onclick=()=>{const title=$('entryTitle').value.trim();if(!title){alert('اكتب اسم الفصل أو الموضوع.');return}b.entries=b.entries||[];b.entries.push({title,type:$('entryType').value,done:false,note:''});persist();renderLibrary();openBook(id)};
+ host.querySelectorAll('[data-entry-done]').forEach(x=>x.onchange=()=>{b.entries[Number(x.dataset.entryDone)].done=x.checked;persist();renderLibrary();openBook(id)});
+ host.querySelectorAll('[data-entry-delete]').forEach(x=>x.onclick=()=>{b.entries.splice(Number(x.dataset.entryDelete),1);persist();renderLibrary();openBook(id)});
+ $('saveBookNotes').onclick=()=>{b.notes=$('bookNotes').value;persist();alert('تم حفظ ملخصات الكتاب.')};$('closeBookDetails').onclick=()=>{host.hidden=true};
+}
+$('addCategory').onclick=()=>{const v=$('newCategoryName').value.trim();if(!v)return;if(state.library.categories.includes(v)){alert('هذا التصنيف موجود بالفعل.');return}state.library.categories.push(v);$('newCategoryName').value='';persist();renderLibrary()};
+$('addBook').onclick=()=>{const title=$('newBookTitle').value.trim();if(!title){alert('اكتب اسم الكتاب.');return}const total=Math.max(0,Math.floor(Number($('newBookPages').value)||0));state.library.books.push({id:'book_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),title,author:$('newBookAuthor').value.trim(),category:$('newBookCategory').value||'بدون تصنيف',totalPages:total,pagesRead:0,startDate:$('newBookStart').value||new Date().toLocaleDateString('en-CA'),status:'active',entries:[],notes:'',pageLogs:[]});['newBookTitle','newBookAuthor','newBookPages','newBookStart'].forEach(id=>$(id).value='');persist();renderLibrary();alert('تمت إضافة الكتاب إلى مكتبتك.')};
+$('libraryFilter').onchange=renderLibrary;$('bookStatusFilter').onchange=renderLibrary;
+
+function renderHistory(){
+ const host=$('historyList'),filter=$('filterDate').value;
+ const dates=Object.keys(state.days).filter(d=>!filter||d===filter).sort().reverse();
+ if(!dates.length){host.innerHTML='<p class="hint">لا توجد إنجازات مسجلة لهذا التاريخ حتى الآن.</p>';return}
+ host.innerHTML=dates.map(date=>{
+  const d=state.days[date];
+  const counts=dhikr.map(([id,name])=>`<p><strong>${esc(name)}:</strong> ${fmt(d[id])} مرة</p>`).join('');
+  const sections=[
+   ['القرآن الكريم',[d.quranAmount,d.quranTime,d.quranNotes]],
+   ['البرمجة',[d.codeTopic,d.codeTime,d.codeNotes]],
+   ['التفسير',[d.tafsirTopic,d.tafsirNotes]],
+   ['الصدقة',[d.charityAmount,d.charityNotes]],
+   ['النوافل',[d.nawafil ? d.nawafil+' ركعة' : '']],
+   ['قيام الليل',[d.qiyam ? d.qiyam+' ركعة' : '']],
+   ['أعمال صالحة أخرى',[d.goodDeeds]],
+   ['الرياضة',[d.pushupsTotal!==undefined?'ضغط: '+d.pushupsTotal+' ('+(d.pushups||[]).join(' + ')+')':'',d.absTotal!==undefined?'بطن: '+d.absTotal+' ('+(d.abs||[]).join(' + ')+')':'',d.runMinutes?'الجري: '+d.runMinutes+' دقيقة':'',d.runNote]]
+  ].map(([name,vals])=>{const content=vals.filter(Boolean).map(esc).join(' — ');return content?`<p><strong>${name}:</strong> ${content}</p>`:''}).join('');
+  const extraChecks=`<p><strong>أذكار الصباح:</strong> ${d.morningDone?'تمت':'لم تُسجّل'}</p><p><strong>أذكار المساء:</strong> ${d.eveningDone?'تمت':'لم تُسجّل'}</p>
+  ${d.reviewWhat?`<p><strong>محاسبة النفس:</strong> ${esc(d.reviewWhat)}</p>`:''}
+  ${d.reviewResist?`<p><strong>مخالفة الهوى:</strong> ${esc(d.reviewResist)}</p>`:''}
+  ${d.reviewImprove?`<p><strong>تحسين الغد:</strong> ${esc(d.reviewImprove)}</p>`:''}
+  ${d.usefulSpeech!==undefined?`<p><strong>محاسبة الكلام:</strong> كلام نافع: ${fmt(d.usefulSpeech)} موقف — مواقف تحتاج مراجعة: ${fmt(d.badSpeech)}${d.speechGoal?' — نية الغد: '+esc(d.speechGoal):''}</p>`:''}
+  ${d.speechGoodNotes?`<p><strong>كلام نافع:</strong> ${esc(d.speechGoodNotes)}</p>`:''}
+  ${d.speechReview?`<p><strong>مراجعة اللسان:</strong> ${esc(d.speechReview)}</p>`:''}
+  ${d.reviewRating?`<p><strong>تقييم اليوم:</strong> ${esc(d.reviewRating)}</p>`:''}
+  ${d.customStruggles&&d.customStruggles.length?`<p><strong>معارك خاصة:</strong> ${d.customStruggles.map(esc).join('، ')}</p>`:''}`;
+  return `<article class="history-day"><div class="history-head"><strong>${esc(date)}</strong><span class="pill">إنجاز يومي</span></div><div class="history-body"><h3>الأذكار</h3>${counts}<hr style="border:0;border-top:1px solid #e5eee8;margin:12px 0"><h3>أذكار الصباح والمساء</h3>${extraChecks}${sections?'<hr style="border:0;border-top:1px solid #e5eee8;margin:12px 0">'+sections:''}<div class="actions"><button class="secondary" onclick="editDay('${date}')">تعديل هذا اليوم</button><button class="danger" onclick="deleteDay('${date}')">حذف</button></div></div></article>`;
+ }).join('');
+}
+function editDay(date){
+ const d=state.days[date];$('date').value=date;
+ dhikr.forEach(([id])=>$(id).value=d[id]||0);fields.forEach(id=>$(id).value=d[id]||'');checks.forEach(id=>$(id).checked=!!d[id]);
+ struggleChecks.forEach(id=>$(id).checked=!!(d.struggles&&d.struggles[id]));
+ reviewFields.forEach(id=>$(id).value=d[id]||'');
+ quarterIds.forEach(id=>$(id).checked=!!(d.quarters&&d.quarters[id]));
+ if(typeof loadExtraForDate==='function')loadExtraForDate();
+ if(typeof updateQuarterProgress==='function')updateQuarterProgress();
+ switchPage('daily');window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteDay(date){if(confirm('هل تريد حذف سجل يوم '+date+'؟')){delete state.days[date];persist();renderHistory();renderProgress()}}
+window.editDay=editDay;window.deleteDay=deleteDay;
+
+const analyticsColors=['#16a34a','#2563eb','#a855f7','#d69e16','#f97316','#06b6d4'];
+const analyticsNames=['الذكر','القرآن','التفسير','البرمجة','الصدقة','الرياضة'];
+function dayScores(d){
+ const dh=dhikr.reduce((a,[id])=>a+(Number(d[id])||0),0);
+ const q=Math.max(0,Number.parseFloat(d.quranAmount)||0);
+ const code=Math.max(0,Number.parseFloat(d.codeTime)||0);
+ const sportPush=Math.min(1,(Number(d.pushupsTotal)||0)/(Number(d.pushTarget)||50));
+ const sportAbs=Math.min(1,(Number(d.absTotal)||0)/(Number(d.absTarget)||50));
+ const run=Math.min(1,(Number(d.runMinutes)||0)/20);
+ return [Math.min(1,dh/1000),Math.min(1,q/1),((d.tafsirTopic||'').trim()||(d.tafsirNotes||'').trim())?1:0,Math.min(1,code/30),((d.charityAmount||'').trim()||(d.charityNotes||'').trim())?1:0,Math.max(sportPush,sportAbs,run)];
+}
+function renderAnalytics(){
+ const range=Number($('analyticsRange')?.value||7),today=new Date();today.setHours(12,0,0,0);
+ const dates=[];for(let i=range-1;i>=0;i--){const x=new Date(today);x.setDate(today.getDate()-i);dates.push(x.toLocaleDateString('en-CA'));}
+ const labels=analyticsNames.map((n,i)=>`<span class="legend-item"><i class="legend-dot" style="background:${analyticsColors[i]}"></i>${n}</span>`).join('');$('analyticsLegend').innerHTML=labels;
+ $('dailyChart').innerHTML=dates.map(date=>{const d=state.days[date]||{};const scores=dayScores(d);const total=scores.reduce((a,b)=>a+b,0);const parts=scores.map((v,i)=>`<span title="${analyticsNames[i]}: ${Math.round(v*100)}%" style="height:${v*100/6}%;background:${analyticsColors[i]}"></span>`).join('');return `<div class="chart-day"><div class="stack" title="${date}">${parts}</div><small>${date.slice(5)}</small><small>${Math.round(total/6*100)}%</small></div>`}).join('');
+ const latest=state.days[dates[dates.length-1]]||{};const latestScores=dayScores(latest);const msgs=analyticsNames.map((n,i)=>latestScores[i]<.999?`<div class="shortfall">⚠️ ${n}: ${latestScores[i]===0?'لم يُسجّل إنجاز اليوم':`إنجاز ${Math.round(latestScores[i]*100)}% من الهدف التقديري`}</div>`:`<div class="shortfall ok">✓ ${n}: اكتمل الهدف التقديري</div>`);$('shortfallAlerts').innerHTML=msgs.join('');
+ const totals=dates.map(date=>dayScores(state.days[date]||{}).reduce((a,b)=>a+b,0)/6*100);const avg=totals.reduce((a,b)=>a+b,0)/(totals.length||1);const active=dates.filter(date=>state.days[date]).length;$('periodCompare').innerHTML=`<div class="stat"><div class="small">متوسط إنجاز الفترة</div><div class="num">${Math.round(avg)}%</div></div><div class="stat"><div class="small">أيام بها تسجيل</div><div class="num">${active} / ${range}</div></div><div class="stat"><div class="small">أفضل يوم مسجل</div><div class="num">${Math.round(Math.max(0,...totals))}%</div></div>`;
+}
+$('analyticsRange').onchange=renderAnalytics;
+
+function renderProgress(){
+ const host=$('stats');host.innerHTML=dhikr.map(([id,name])=>{
+  const done=total(id),left=Math.max(0,state.target-done),pct=Math.min(100,done/(state.target||1)*100);
+  return `<div class="stat"><div class="small">${esc(name)}</div><div class="num">${fmt(done)}</div><div class="small">المتبقي: ${fmt(left)} من ${fmt(state.target)}</div><div class="bar"><div class="fill" style="width:${pct}%"></div></div></div>`;
+ }).join('');
+ const days=Object.keys(state.days),sumDays=days.length;
+ const activity=[
+  ['أيام بها تسجيل',sumDays],
+  ['أيام سُجّل فيها قرآن',days.filter(x=>state.days[x].quranAmount||state.days[x].quranNotes).length],
+  ['أيام سُجّلت فيها برمجة',days.filter(x=>state.days[x].codeTopic||state.days[x].codeNotes).length],
+  ['أيام سُجّل فيها تفسير',days.filter(x=>state.days[x].tafsirTopic||state.days[x].tafsirNotes).length],
+  ['أيام أذكار الصباح',days.filter(x=>state.days[x].morningDone).length],
+  ['أيام أذكار المساء',days.filter(x=>state.days[x].eveningDone).length],
+  ['أيام بها صدقة',days.filter(x=>state.days[x].charityAmount||state.days[x].charityNotes).length],
+  ['أيام بها نوافل',days.filter(x=>Number(state.days[x].nawafil)>0).length],
+  ['أيام بها قيام ليل',days.filter(x=>Number(state.days[x].qiyam)>0).length]
+ ];
+ $('activityStats').innerHTML=activity.map(([n,v])=>`<div class="stat"><div class="small">${n}</div><div class="num">${fmt(v)}</div></div>`).join('');
+}
+$('date').value=new Date().toLocaleDateString('en-CA');$('target').value=state.target;$('newBookStart').value=new Date().toLocaleDateString('en-CA');ensureLibrary();
+if(state.days[$('date').value]){dhikr.forEach(([id])=>$(id).value=Number(state.days[$('date').value][id])||0);customStruggles=Array.isArray(state.days[$('date').value].customStruggles)?state.days[$('date').value].customStruggles.slice():[];}
+$('save').onclick=()=>{
+ const date=$('date').value;if(!date){alert('اختر التاريخ أولًا.');return}
+ const d={...(state.days[date]||{})};for(const [id] of dhikr){const n=Number($(id).value);if(!Number.isInteger(n)||n<0){alert('أدخل أعدادًا صحيحة غير سالبة في الأذكار.');return}d[id]=n}
+ for(const id of ['nawafil','qiyam']){const n=Number($(id).value||0);if(!Number.isInteger(n)||n<0){alert('أدخل عدد ركعات صحيحًا غير سالب.');return}d[id]=n}
+ fields.filter(id=>!['nawafil','qiyam'].includes(id)).forEach(id=>d[id]=$(id).value.trim());
+ checks.forEach(id=>d[id]=$(id).checked);
+ struggleChecks.forEach(id=>{d.struggles=d.struggles||{};d.struggles[id]=$(id).checked});
+ d.customStruggles=customStruggles.slice();
+ reviewFields.forEach(id=>d[id]=$(id).value.trim());
+ const t=Math.floor(Number($('target').value));if(!Number.isInteger(t)||t<1){alert('اكتب هدفًا صحيحًا أكبر من صفر.');return}
+ state.target=t;state.days[date]=d;persist();renderProgress();alert('تم حفظ إنجازات يوم '+date+' بنجاح.');
+};
+$('clear').onclick=()=>{dhikr.forEach(([id])=>$(id).value=0);fields.forEach(id=>{if($(id))$(id).value=''});checks.forEach(id=>$(id).checked=false);renderProgress()};
+$('filterDate').onchange=renderHistory;$('clearFilter').onclick=()=>{$('filterDate').value='';renderHistory()};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({...state,farm:readFarm()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='daily-journey-backup.json';a.click();URL.revokeObjectURL(url)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{
+ const file=e.target.files&&e.target.files[0]; if(!file)return;
+ try{
+  const imported=JSON.parse(await file.text());
+  if(!imported||typeof imported!=='object'||!imported.days||typeof imported.days!=='object')throw new Error('invalid');
+  if(!confirm('استعادة النسخة ستستبدل البيانات الحالية. هل تريد المتابعة؟'))return;
+  state={target:Math.max(1,Math.floor(Number(imported.target)||14500)),days:imported.days};
+  persist(); if(imported.farm && typeof imported.farm==='object') localStorage.setItem(FARM_KEY,JSON.stringify(imported.farm)); alert('تمت استعادة النسخة الاحتياطية بنجاح.'); location.reload();
+ }catch(err){alert('ملف النسخة الاحتياطية غير صالح.');}
+ e.target.value='';
+};
+$('reset').onclick=()=>{if(confirm('هل أنت متأكد من مسح كل الإنجازات؟ لا يمكن التراجع عن ذلك.')){state={target:14500,days:{}};persist();localStorage.removeItem(FARM_KEY);location.reload()}};
+
+// عدادات الأذكار: زيادة/نقصان باللمس مع حفظ فوري لرقم الذكر في سجل اليوم.
+document.querySelectorAll('[data-counter]').forEach(btn=>btn.addEventListener('click',()=>{
+ const id='dh'+btn.dataset.counter, step=Number(btn.dataset.step)||0, input=$(id);
+ input.value=Math.max(0,(parseInt(input.value,10)||0)+step);
+ input.dispatchEvent(new Event('change',{bubbles:true}));
+}));
+dhikr.forEach(([id])=>$(id).addEventListener('change',()=>{
+ const date=$('date').value; if(!date)return;
+ const d=state.days[date]||{}; d[id]=Math.max(0,parseInt($(id).value,10)||0); state.days[date]=d; persist(); renderProgress();
+}));
+$('date').addEventListener('change',()=>{
+ const d=state.days[$('date').value]||{};
+ dhikr.forEach(([id])=>$(id).value=Number(d[id])||0);
+ customStruggles=Array.isArray(d.customStruggles)?d.customStruggles.slice():[];
+ renderCustomStruggles(); loadExtraForDate();
+});
+// مؤقتات الأذكار الثلاثية
+const adhkarIntervals={}, adhkarRemaining=[180,180,180,180,180];
+function showAdhkarTime(i){const row=document.querySelectorAll('.adhkar-timer')[i];if(row)row.querySelector('b').textContent=String(Math.floor(adhkarRemaining[i]/60)).padStart(2,'0')+':'+String(adhkarRemaining[i]%60).padStart(2,'0')}
+document.querySelectorAll('[data-adhkar]').forEach(btn=>btn.addEventListener('click',()=>{
+ const i=Number(btn.dataset.adhkar); if(adhkarIntervals[i]){clearInterval(adhkarIntervals[i]);delete adhkarIntervals[i];btn.textContent='استكمال العدّاد';return;}
+ btn.textContent='إيقاف مؤقت'; adhkarIntervals[i]=setInterval(()=>{adhkarRemaining[i]=Math.max(0,adhkarRemaining[i]-1);showAdhkarTime(i);if(adhkarRemaining[i]===0){clearInterval(adhkarIntervals[i]);delete adhkarIntervals[i];btn.textContent='انتهى الوقت';if(navigator.vibrate)navigator.vibrate([200,100,200]);}},1000);
+}));
+document.querySelectorAll('[data-reset-adhkar]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.resetAdhkar);if(adhkarIntervals[i])clearInterval(adhkarIntervals[i]);delete adhkarIntervals[i];adhkarRemaining[i]=180;showAdhkarTime(i);const start=document.querySelector(`[data-adhkar="${i}"]`);if(start)start.textContent='ابدأ العدّاد';}));
+// مؤقت ساعة الطاعة
+let focusSeconds=900,focusInterval=null;
+function showFocus(){ $('focusClock').textContent=String(Math.floor(focusSeconds/60)).padStart(2,'0')+':'+String(focusSeconds%60).padStart(2,'0'); }
+$('focusStart').onclick=()=>{if(focusInterval)return;focusInterval=setInterval(()=>{focusSeconds=Math.max(0,focusSeconds-1);showFocus();if(!focusSeconds){clearInterval(focusInterval);focusInterval=null;$('focusLabel').textContent='انتهت الـ15 دقيقة، أحسنت!';if(navigator.vibrate)navigator.vibrate([250,100,250]);}},1000);$('focusLabel').textContent='جاري احتساب الوقت';};
+$('focusPause').onclick=()=>{if(focusInterval){clearInterval(focusInterval);focusInterval=null;}$('focusLabel').textContent='تم إيقاف المؤقت مؤقتًا';};
+$('focusReset').onclick=()=>{if(focusInterval)clearInterval(focusInterval);focusInterval=null;focusSeconds=900;showFocus();$('focusLabel').textContent='اختر القسم الذي ستبدأ به';};
+function updateQuarterProgress(){const done=quarterIds.filter(id=>$(id).checked).length;$('quarterProgress').style.width=(done/4*100)+'%';$('quarterCount').textContent=done+' من 4 أقسام مكتملة';}
+quarterIds.forEach(id=>$(id).addEventListener('change',updateQuarterProgress));
+function renderCustomStruggles(){const host=$('customStruggleList');if(!host)return;host.innerHTML=customStruggles.map((v,i)=>`<div class="custom-item"><span>${esc(v)}</span><button type="button" class="danger" data-remove-custom="${i}">حذف</button></div>`).join('');host.querySelectorAll('[data-remove-custom]').forEach(b=>b.onclick=()=>{customStruggles.splice(Number(b.dataset.removeCustom),1);renderCustomStruggles();});}
+$('addStruggle').onclick=()=>{const v=$('customStruggle').value.trim();if(!v)return;customStruggles.push(v);$('customStruggle').value='';renderCustomStruggles();};
+$('saveStruggle').onclick=()=>{const date=$('date').value;if(!date){alert('اختر التاريخ أولًا');return;}const d=state.days[date]||{};d.customStruggles=customStruggles.slice();d.struggles={};struggleChecks.forEach(id=>d.struggles[id]=$(id).checked);state.days[date]=d;persist();alert('تم حفظ معركة اليوم');};
+$('saveReview').onclick=()=>{const date=$('date').value;if(!date){alert('اختر التاريخ أولًا');return;}const d=state.days[date]||{};reviewFields.forEach(id=>d[id]=$(id).value.trim());state.days[date]=d;persist();alert('تم حفظ محاسبة اليوم');};
+quarterIds.forEach(id=>$(id).checked=false);updateQuarterProgress();showFocus();renderCustomStruggles();loadExtraForDate();
+
+// الرياضة ومحاسبة الكلام: تحفظ في نفس سجل اليوم دون التأثير على البيانات القديمة.
+function loadExtraForDate(){
+ const d=state.days[$('date').value]||{};
+ $('pushTarget').value=d.pushTarget||50;$('absTarget').value=d.absTarget||50;
+ $('pushGroups').textContent=(d.pushups||[]).length?(d.pushups.join(' + ')+' = '+(d.pushupsTotal||0)+' تكرار'):'لم تسجل مجموعات بعد';
+ $('absGroups').textContent=(d.abs||[]).length?(d.abs.join(' + ')+' = '+(d.absTotal||0)+' تكرار'):'لم تسجل مجموعات بعد';
+ $('pushTotal').textContent=(d.pushupsTotal||0)+' / '+(d.pushTarget||50);$('absTotal').textContent=(d.absTotal||0)+' / '+(d.absTarget||50);
+ $('runMinutes').value=d.runMinutes||'';$('runNote').value=d.runNote||'';
+ $('usefulSpeech').value=d.usefulSpeech||0;$('badSpeech').value=d.badSpeech||0;$('speechGoodNotes').value=d.speechGoodNotes||'';$('speechReview').value=d.speechReview||'';$('speechGoal').value=d.speechGoal||'';
+ $('usefulCount').textContent=fmt(d.usefulSpeech||0);$('badCount').textContent=fmt(d.badSpeech||0);
+}
+function addExerciseGroup(kind){const d=state.days[$('date').value]||{};const isPush=kind==='pushups';const arr=(d[kind]||[]).slice();const val=Math.floor(Number($(isPush?'pushGroup':'absGroup').value));if(!Number.isInteger(val)||val<1){alert('اكتب عددًا صحيحًا للمجموعة');return}arr.push(val);d[kind]=arr;d[isPush?'pushupsTotal':'absTotal']=arr.reduce((a,b)=>a+b,0);d[isPush?'pushTarget':'absTarget']=Math.max(1,Number($(isPush?'pushTarget':'absTarget').value)||50);state.days[$('date').value]=d;persist();loadExtraForDate();}
+$('addPush').onclick=()=>addExerciseGroup('pushups');$('addAbs').onclick=()=>addExerciseGroup('abs');
+$('saveSport').onclick=()=>{const date=$('date').value,d=state.days[date]||{};const run=Math.floor(Number($('runMinutes').value)||0);if(run<0){alert('مدة الجري لا يمكن أن تكون سالبة');return}d.pushTarget=Math.max(1,Number($('pushTarget').value)||50);d.absTarget=Math.max(1,Number($('absTarget').value)||50);d.pushups=d.pushups||[];d.abs=d.abs||[];d.pushupsTotal=d.pushups.reduce((a,b)=>a+b,0);d.absTotal=d.abs.reduce((a,b)=>a+b,0);d.runMinutes=run;d.runNote=$('runNote').value.trim();state.days[date]=d;persist();loadExtraForDate();alert('تم حفظ إنجاز الرياضة');};
+$('clearSport').onclick=()=>{if(!confirm('تمسح بيانات الرياضة لهذا اليوم؟'))return;const date=$('date').value,d=state.days[date]||{};['pushups','abs','pushupsTotal','absTotal','runMinutes','runNote'].forEach(k=>delete d[k]);state.days[date]=d;persist();loadExtraForDate();};
+$('saveSpeech').onclick=()=>{const date=$('date').value,d=state.days[date]||{};const useful=Math.floor(Number($('usefulSpeech').value)||0),bad=Math.floor(Number($('badSpeech').value)||0);if(useful<0||bad<0){alert('الأعداد لا يمكن أن تكون سالبة');return}d.usefulSpeech=useful;d.badSpeech=bad;d.speechGoodNotes=$('speechGoodNotes').value.trim();d.speechReview=$('speechReview').value.trim();d.speechGoal=$('speechGoal').value;state.days[date]=d;persist();loadExtraForDate();alert('تم حفظ محاسبة الكلام');};
+$('usefulSpeech').oninput=()=>$('usefulCount').textContent=fmt($('usefulSpeech').value);$('badSpeech').oninput=()=>$('badCount').textContent=fmt($('badSpeech').value);
+
+renderProgress();
+</script>
+<script>
+// إدارة المزرعة: تخزين مستقل حتى لا تتأثر سجلات العبادة القديمة.
+const FARM_KEY='farm_management_v1';
+function readFarm(){try{return JSON.parse(localStorage.getItem(FARM_KEY))||{lands:[],items:[],plans:[],logs:[]}}catch(e){return {lands:[],items:[],plans:[],logs:[]}}}
+let farm=readFarm();
+function saveFarm(){localStorage.setItem(FARM_KEY,JSON.stringify(farm));}
+function farmMoney(n){return (Number(n)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج'}
+function farmOpts(selected=''){return '<option value="">اختر...</option>'+farm.lands.map(x=>`<option value="${esc(x.id)}" ${x.id===selected?'selected':''}>${esc(x.name)}</option>`).join('')}
+function renderFarm(){
+ $('farmLands').innerHTML=farm.lands.length?farm.lands.map(x=>`<div class="custom-item"><span>🌳 ${esc(x.name)}</span><button class="danger" data-farm-del-land="${esc(x.id)}">حذف</button></div>`).join(''):'<p class="hint">لم تضف أراضي بعد.</p>';
+ ['farmPlanLand','farmLogLand'].forEach(id=>{const old=$(id).value;$(id).innerHTML=farmOpts(old);});
+ const currentFarmFilter=$('farmFilterLand').value; $('farmFilterLand').innerHTML='<option value="">كل الأراضي</option>'+farm.lands.map(x=>`<option value="${esc(x.id)}" ${x.id===currentFarmFilter?'selected':''}>${esc(x.name)}</option>`).join('');
+ $('farmUseItem').innerHTML='<option value="">بدون صنف</option>'+farm.items.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} — المتاح ${x.qty} ${esc(x.unit)}</option>`).join('');
+ $('farmInventory').innerHTML=farm.items.length?farm.items.map(x=>`<div class="history-day"><div class="history-head"><strong>${esc(x.name)} <span class="pill">${esc(x.type)}</span></strong><strong>${x.qty} ${esc(x.unit)}</strong></div><div class="history-body"><p>سعر الوحدة: ${farmMoney(x.price)} — قيمة المتاح: ${farmMoney(x.qty*x.price)}</p><div class="inline-add"><input type="number" min="0.01" step="0.01" placeholder="كمية مضافة" id="farmBuy-${esc(x.id)}"><button class="secondary" data-farm-buy="${esc(x.id)}">تسجيل شراء</button><button class="danger" data-farm-del-item="${esc(x.id)}">حذف الصنف</button></div></div></div>`).join(''):'<p class="hint">المخزن فارغ. أضف أول صنف.</p>';
+ const need=farm.items.filter(x=>x.qty<=x.min);$('farmNeedBuy').innerHTML=need.length?'<h3>🛒 مطلوب شراؤه</h3>'+need.map(x=>`<p class="shortfall">${esc(x.name)}: المتاح ${x.qty} ${esc(x.unit)} (حد التنبيه ${x.min})</p>`).join(''):'<p class="shortfall ok">لا توجد أصناف وصلت لحد التنبيه.</p>';
+ $('farmPlans').innerHTML=farm.plans.length?farm.plans.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="history-day"><div class="history-head"><strong>${esc(x.date)} — ${esc(farm.lands.find(l=>l.id===x.land)?.name||'أرض محذوفة')}</strong><span class="pill">${esc(x.type)}</span></div><div class="history-body"><p>${esc(x.note||'بدون ملاحظات')}</p><div class="actions"><button data-farm-complete="${esc(x.id)}">تم التنفيذ — سجّل العمل</button><button class="danger" data-farm-del-plan="${esc(x.id)}">حذف</button></div></div></div>`).join(''):'<p class="hint">لا توجد أعمال قادمة مسجلة.</p>';
+ const filter=$('farmFilterLand').value;const logs=farm.logs.filter(x=>!filter||x.land===filter);const totals={labor:0,materials:0,other:0};logs.forEach(x=>{totals.labor+=x.labor;totals.materials+=x.materialCost;totals.other+=x.other;});const total=totals.labor+totals.materials+totals.other;
+ $('farmCostSummary').innerHTML=`<div class="stat"><div class="small">إجمالي التكلفة</div><div class="num">${farmMoney(total)}</div></div><div class="stat"><div class="small">العمالة</div><div class="num">${farmMoney(totals.labor)}</div></div><div class="stat"><div class="small">مواد مصروفة</div><div class="num">${farmMoney(totals.materials)}</div></div><div class="stat"><div class="small">مصروفات أخرى</div><div class="num">${farmMoney(totals.other)}</div></div>`;
+ $('farmLogs').innerHTML=logs.length?logs.slice().reverse().map(x=>`<article class="history-day"><div class="history-head"><strong>${esc(x.date)} — ${esc(farm.lands.find(l=>l.id===x.land)?.name||'أرض محذوفة')}</strong><span class="pill">${esc(x.type)}</span></div><div class="history-body"><p>عمالة: ${farmMoney(x.labor)} — مواد: ${farmMoney(x.materialCost)} — أخرى: ${farmMoney(x.other)}</p><p><strong>إجمالي العملية: ${farmMoney(x.labor+x.materialCost+x.other)}</strong></p>${x.itemName?`<p>الصنف: ${esc(x.itemName)} — الكمية: ${x.qty} — التكلفة: ${farmMoney(x.materialCost)}</p>`:''}<p>${esc(x.note||'')}</p><button class="danger" data-farm-del-log="${esc(x.id)}">حذف السجل</button></div></article>`).join(''):'<p class="hint">لا توجد أعمال مسجلة في الفترة المحددة.</p>';
+}
+$('farmAddLand').onclick=()=>{const name=$('farmLandName').value.trim();if(!name)return alert('اكتب اسم الأرض');if(farm.lands.some(x=>x.name.toLowerCase()===name.toLowerCase()))return alert('اسم الأرض موجود بالفعل');farm.lands.push({id:'l'+Date.now(),name});$('farmLandName').value='';saveFarm();renderFarm();};
+$('farmAddItem').onclick=()=>{const name=$('farmItemName').value.trim(),qty=Number($('farmItemQty').value),unit=$('farmItemUnit').value.trim(),price=Number($('farmItemPrice').value),min=Number($('farmItemMin').value||0);if(!name||!unit||qty<0||price<0||min<0||!Number.isFinite(qty+price+min))return alert('راجع اسم الصنف والكمية والوحدة والسعر');farm.items.push({id:'i'+Date.now(),name,type:$('farmItemType').value,qty,unit,price,min});['farmItemName','farmItemQty','farmItemUnit','farmItemPrice','farmItemMin'].forEach(id=>$(id).value='');saveFarm();renderFarm();};
+$('farmAddPlan').onclick=()=>{const land=$('farmPlanLand').value,date=$('farmPlanDate').value;if(!land||!date)return alert('اختر الأرض والتاريخ');farm.plans.push({id:'p'+Date.now(),land,date,type:$('farmPlanType').value,note:$('farmPlanNote').value.trim()});$('farmPlanNote').value='';saveFarm();renderFarm();};
+$('farmSaveLog').onclick=()=>{const land=$('farmLogLand').value,date=$('farmLogDate').value,labor=Number($('farmLabor').value||0),other=Number($('farmOther').value||0),qty=Number($('farmUseQty').value||0),item=farm.items.find(x=>x.id===$('farmUseItem').value);if(!land||!date)return alert('اختر الأرض والتاريخ');if(labor<0||other<0||qty<0||!Number.isFinite(labor+other+qty))return alert('راجع قيم المصروفات والكميات');if(qty>0&&!item)return alert('اختر الصنف المصروف');if(item&&qty>item.qty)return alert('الكمية المطلوبة أكبر من المتاح بالمخزن');let materialCost=0,itemName='';if(item&&qty>0){materialCost=qty*item.price;item.qty=+(item.qty-qty).toFixed(3);itemName=item.name;}farm.logs.push({id:'g'+Date.now(),land,date,type:$('farmLogType').value,labor,other,qty,materialCost,itemName,note:$('farmLogNote').value.trim()});['farmLabor','farmOther','farmUseQty','farmLogNote'].forEach(id=>$(id).value=id==='farmUseQty'?'0':'');saveFarm();renderFarm();alert('تم تسجيل العمل وتحديث المخزون والتكلفة.');};
+$('farmFilterLand').onchange=renderFarm;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.farmDelLand;if(id){if(!confirm('حذف الأرض من القائمة؟ ستظل السجلات القديمة محفوظة.'))return;farm.lands=farm.lands.filter(x=>x.id!==id);saveFarm();renderFarm();return;}const itemId=b.dataset.farmBuy;if(itemId){const item=farm.items.find(x=>x.id===itemId),input=$('farmBuy-'+itemId),q=Number(input?.value);if(!item||!Number.isFinite(q)||q<=0)return alert('اكتب كمية شراء صحيحة');item.qty=+(item.qty+q).toFixed(3);saveFarm();renderFarm();return;}const delItem=b.dataset.farmDelItem;if(delItem){if(!confirm('حذف الصنف من المخزن؟'))return;farm.items=farm.items.filter(x=>x.id!==delItem);saveFarm();renderFarm();return;}const delPlan=b.dataset.farmDelPlan;if(delPlan){farm.plans=farm.plans.filter(x=>x.id!==delPlan);saveFarm();renderFarm();return;}const complete=b.dataset.farmComplete;if(complete){const plan=farm.plans.find(x=>x.id===complete);if(!plan)return;farm.logs.push({id:'g'+Date.now(),land:plan.land,date:plan.date,type:plan.type,labor:0,other:0,qty:0,materialCost:0,itemName:'',note:plan.note});farm.plans=farm.plans.filter(x=>x.id!==complete);saveFarm();renderFarm();return;}const delLog=b.dataset.farmDelLog;if(delLog){if(!confirm('حذف سجل العمل؟ لن تعود الكمية المصروفة إلى المخزن تلقائيًا.'))return;farm.logs=farm.logs.filter(x=>x.id!==delLog);saveFarm();renderFarm();}});
+$('farmPlanDate').value=new Date().toLocaleDateString('en-CA');$('farmLogDate').value=new Date().toLocaleDateString('en-CA');
+const originalSwitchPage=switchPage;
+switchPage=function(page){originalSwitchPage(page);if(page==='farm')renderFarm();};
+renderFarm();
+
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>
