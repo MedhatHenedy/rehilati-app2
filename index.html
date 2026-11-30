@@ -778,5 +778,55 @@ switchPage=function(page){originalSwitchPage(page);if(page==='farm')renderFarm()
 })();
 </script>
 
+
+<script>
+// تحديث اليوم تلقائيًا عند منتصف الليل، مع إبقاء سجلات الأيام السابقة محفوظة.
+(function(){
+  const todayKey = () => {
+    const n = new Date();
+    return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0');
+  };
+  let trackedToday = todayKey();
+
+  function loadSelectedDay(){
+    const date = $('date').value;
+    const d = state.days[date] || {};
+    dhikr.forEach(([id]) => { if($(id)) $(id).value = Number(d[id]) || 0; });
+    fields.forEach(id => { if($(id)) $(id).value = d[id] ?? ''; });
+    checks.forEach(id => { if($(id)) $(id).checked = !!d[id]; });
+    struggleChecks.forEach(id => { if($(id)) $(id).checked = !!d.struggles?.[id]; });
+    reviewFields.forEach(id => { if($(id)) $(id).value = d[id] ?? ''; });
+    customStruggles = Array.isArray(d.customStruggles) ? d.customStruggles.slice() : [];
+    renderCustomStruggles();
+    quarterIds.forEach(id => { if($(id)) $(id).checked = !!d.quarters?.[id]; });
+    updateQuarterProgress();
+    loadExtraForDate();
+    if(typeof syncButtons === 'function') syncButtons();
+    if(typeof renderProgress === 'function') renderProgress();
+  }
+
+  function checkForNewDay(){
+    const nowToday = todayKey();
+    if(nowToday === trackedToday) return;
+    const oldTracked = trackedToday;
+    trackedToday = nowToday;
+    // لا نغيّر التاريخ إذا كان المستخدم يتصفح يومًا قديمًا بنفسه.
+    if($('date').value === oldTracked){
+      $('date').value = nowToday;
+      $('date').dispatchEvent(new Event('change', {bubbles:true}));
+      loadSelectedDay();
+    }
+    if($('engDate') && $('engDate').value === oldTracked) $('engDate').value = nowToday;
+    if($('newBookStart') && $('newBookStart').value === oldTracked) $('newBookStart').value = nowToday;
+  }
+
+  // تحميل منظم عند فتح التطبيق، ثم فحص التاريخ دوريًا حتى لو ظل التطبيق مفتوحًا.
+  loadSelectedDay();
+  setInterval(checkForNewDay, 15000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) checkForNewDay(); });
+  window.addEventListener('pageshow', checkForNewDay);
+})();
+</script>
+
 </body>
 </html>
