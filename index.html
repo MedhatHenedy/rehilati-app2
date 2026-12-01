@@ -321,6 +321,7 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
    <button type="button" class="secondary" data-bl-theme="cream">كريمي</button><button type="button" class="secondary" data-bl-theme="sage">أخضر هادئ</button><button type="button" class="secondary" data-bl-theme="night">داكن</button><button type="button" class="secondary" data-bl-theme="paper">ورقي</button>
    <button type="button" class="secondary" id="blBgUpload">🖼️ صورة خلفية</button><button type="button" class="secondary" id="blBgReset">إلغاء الخلفية</button>
    <input id="blBgFile" type="file" accept="image/*" hidden>
+   <input id="blCoverFile" type="file" accept="image/*" hidden>
   </div>
   <div class="cards" id="bookLibraryStats"></div>
  </div>
@@ -765,30 +766,31 @@ switchPage=function(page){originalSwitchPage(page);if(page==='farm')renderFarm()
 
 
 <script>
-// تحديث التاريخ تلقائيًا عند منتصف الليل، مع تحميل سجل اليوم الجديد دون المساس بالأيام السابقة.
+// تحديث اليوم تلقائيًا عند منتصف الليل، وإعادة تحميل جميع خانات اليوم المختار.
 (function(){
   let trackedToday = localDateKey();
+  let rolloverTimer = null;
 
   function loadSelectedDay(){
-    const date = $('date').value;
+    const date = $('date').value || localDateKey();
     const d = state.days[date] || {};
-
-    // كل خانة يومية تُحمّل من سجل التاريخ المختار؛ واليوم الجديد يبدأ فارغًا.
     dhikr.forEach(([id]) => { if($(id)) $(id).value = Number(d[id]) || 0; });
     fields.forEach(id => { if($(id)) $(id).value = d[id] ?? ''; });
     checks.forEach(id => { if($(id)) $(id).checked = !!d[id]; });
     struggleChecks.forEach(id => { if($(id)) $(id).checked = !!d.struggles?.[id]; });
     reviewFields.forEach(id => { if($(id)) $(id).value = d[id] ?? ''; });
-
     customStruggles = Array.isArray(d.customStruggles) ? d.customStruggles.slice() : [];
     if($('customStruggle')) $('customStruggle').value = '';
     renderCustomStruggles();
-
     quarterIds.forEach(id => { if($(id)) $(id).checked = !!d.quarters?.[id]; });
     updateQuarterProgress();
     loadExtraForDate();
-
-    if(typeof syncButtons === 'function') syncButtons();
+    // تحديث أزرار الإنجاز السريع إن كانت الدالة متاحة في النطاق العام.
+    document.querySelectorAll('[data-quick-done]').forEach(btn => {
+      const done = !!d.quickDone?.[btn.dataset.quickDone];
+      btn.classList.toggle('is-done', done);
+      btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    });
     if(typeof renderProgress === 'function') renderProgress();
     if(typeof renderAnalytics === 'function' && !$('analytics').hidden) renderAnalytics();
   }
@@ -796,35 +798,27 @@ switchPage=function(page){originalSwitchPage(page);if(page==='farm')renderFarm()
   function checkForNewDay(){
     const nowToday = localDateKey();
     if(nowToday === trackedToday) return;
-
-    const oldTracked = trackedToday;
     trackedToday = nowToday;
-
-    // لا نغيّر التاريخ لو كان المستخدم قد اختار عمدًا يومًا قديمًا.
-    // عند الانتقال الطبيعي من اليوم السابق إلى الجديد، نفتح سجل اليوم الجديد.
-    if($('date').value === oldTracked || !$('date').value){
-      $('date').value = nowToday;
-      $('date').dispatchEvent(new Event('change', {bubbles:true}));
-      loadSelectedDay();
-    }
-
-    if($('engDate') && (!$('engDate').value || $('engDate').value === oldTracked)){
-      $('engDate').value = nowToday;
-    }
+    // اليوم الجديد يُفتح تلقائيًا حتى لو كان المستخدم قد ترك تاريخًا سابقًا محددًا.
+    $('date').value = nowToday;
+    $('date').dispatchEvent(new Event('change', {bubbles:true}));
+    loadSelectedDay();
+    if($('engDate')) $('engDate').value = nowToday;
   }
 
-  // توحيد التاريخ عند فتح التطبيق، ثم الفحص دوريًا وعند العودة من الخلفية.
-  if(!$('date').value) $('date').value = localDateKey();
-  if(!$('engDate').value) $('engDate').value = localDateKey();
+  // عند كل فتح للتطبيق نبدأ بتاريخ الجهاز الحالي، وليس بتاريخ قديم محفوظ في عنصر الإدخال.
+  $('date').value = localDateKey();
+  if($('engDate')) $('engDate').value = localDateKey();
   trackedToday = localDateKey();
-  loadSelectedDay();
+  $('date').addEventListener('change', loadSelectedDay);
 
-  setInterval(checkForNewDay, 10000);
-  document.addEventListener('visibilitychange', () => {
-    if(!document.hidden) checkForNewDay();
-  });
+  // الفحص الدوري يعمل حتى لو ظل التطبيق مفتوحًا، ويُعاد الفحص عند الرجوع إليه.
+  rolloverTimer = setInterval(checkForNewDay, 5000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) checkForNewDay(); });
   window.addEventListener('pageshow', checkForNewDay);
-})(); 
+  window.addEventListener('focus', checkForNewDay);
+  loadSelectedDay();
+})();
 </script>
 
 
@@ -874,7 +868,7 @@ function compressLibraryImage(file,maxW,maxH,quality){return new Promise((resolv
 $('blBgUpload').onclick=()=>$('blBgFile').click();
 $('blBgReset').onclick=()=>{localStorage.removeItem('rahilati_library_bg_v1');$('libraryShelf').style.backgroundImage='';applyLibraryTheme(localStorage.getItem('rahilati_library_theme_v1')||'cream')};
 $('blBgFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const data=await compressLibraryImage(f,1400,1000,.68);localStorage.setItem('rahilati_library_bg_v1',data);$('libraryShelf').style.backgroundImage=`linear-gradient(#ffffffb0,#ffffffb0),url("${data}")`}catch(err){alert('تعذر تحميل صورة الخلفية.')}e.target.value=''};
-$('blCoverFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f||!pendingCoverBookId)return;try{const data=await compressLibraryImage(f,520,760,.76);const b=findBook(pendingCoverBookId);if(b){b.coverImage=data;saveBookLibrary();renderBookLibrary()}}catch(err){alert('تعذر تحميل الغلاف.')}pendingCoverBookId=null;e.target.value=''};
+$('blCoverFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];const bookId=pendingCoverBookId;pendingCoverBookId=null;if(!f||!bookId){e.target.value='';return;}if(!f.type.startsWith('image/')){alert('اختر صورة بصيغة مدعومة.');e.target.value='';return;}try{const data=await compressLibraryImage(f,520,760,.72);const b=findBook(bookId);if(b){b.coverImage=data;saveBookLibrary();renderBookLibrary();}}catch(err){alert('تعذر حفظ الغلاف. جرّب صورة أصغر حجمًا.');}finally{e.target.value='';}};
 $('blCreate').onclick=()=>{const title=$('blTitle').value.trim();if(!title){alert('اكتب اسم الكتاب أولًا.');return}const b={id:bookUid(),title,author:$('blAuthor').value.trim(),category:$('blCategory').value.trim(),nodes:[],createdAt:new Date().toISOString()};bookLibrary.books.unshift(b);saveBookLibrary();['blTitle','blAuthor','blCategory'].forEach(id=>$(id).value='');renderBookLibrary();openLibraryBook(b.id)};
 $('blSearch').oninput=renderBookLibrary;
 $('blBack').onclick=()=>{$('blWorkspace').classList.add('hidden');$('blEditorPanel').classList.add('hidden');activeBookId=null;renderBookLibrary()};
