@@ -83,6 +83,30 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 .daily-chart{display:flex;align-items:flex-end;gap:9px;min-height:205px;overflow-x:auto;padding:12px 2px 4px;direction:ltr}.chart-day{flex:1;min-width:34px;max-width:62px;display:flex;flex-direction:column;align-items:center;gap:7px}.stack{height:160px;width:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start;border-radius:8px 8px 3px 3px;overflow:hidden;background:#f0f3f1}.stack span{display:block;width:100%;min-height:0}.chart-day small{font-size:10px;color:var(--muted);direction:rtl}.chart-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.legend-item{display:flex;align-items:center;gap:5px;font-size:12px}.legend-dot{width:10px;height:10px;border-radius:3px}.shortfall-list{display:grid;gap:8px}.shortfall{padding:10px 12px;border-radius:12px;background:#fff2f0;color:#a33b2b;font-size:13px;line-height:1.7}.shortfall.ok{background:#eef8f1;color:#176b55}.compare-note{font-size:12px;color:var(--muted)}
 
 .daily-fold{padding:0;overflow:hidden}.daily-fold>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:10px}.daily-fold>summary::-webkit-details-marker{display:none}.daily-fold>summary:after{content:'＋';color:var(--green);font-size:20px}.daily-fold[open]>summary:after{content:'−'}.daily-fold>.fold-body{padding:0 17px 17px}.daily-fold .quick-done{display:block;margin-top:10px;width:100%;min-height:42px;background:#eaf4ef;color:#176b55;border:1px solid #b9d8c8}.daily-fold .quick-done.is-done{background:#176b55;color:#fff;border-color:#176b55}.adhkar-fold{border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px}.adhkar-fold>summary{cursor:pointer;font-weight:700;color:var(--green);padding:5px}.daily-fold h2{margin:0}
+
+/* Modern personal library shelf */
+#library{--lib-bg:#f5f0e5;--lib-card:#fffdf8;--lib-ink:#35443b}
+.library-shelf{background:var(--lib-bg);color:var(--lib-ink);padding:17px;border-radius:22px;border:1px solid #ded8ca;background-size:cover;background-position:center}
+.library-shelf .hint{color:inherit;opacity:.72}
+.library-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.library-tools-title{font-size:13px;font-weight:800;margin-left:4px}
+.library-tools button{font-size:12px;padding:8px 11px;min-height:36px}
+#bookLibraryStats .stat{background:#ffffffb8}
+#blBooks.library-book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.library-book-card{min-width:0;overflow:hidden;border:1px solid #d9ded8;border-radius:17px;background:var(--book-bg,#fffdf8);box-shadow:0 7px 18px #172d2012}
+.library-book-cover{height:190px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;color:var(--cover-ink,#fff);background:linear-gradient(145deg,var(--cover-a,#315e4b),var(--cover-b,#173b30));background-size:cover;background-position:center}
+.library-book-cover:after{content:"";position:absolute;inset:9px;border:1px solid #ffffff70;border-radius:8px;pointer-events:none}
+.library-book-cover strong{position:relative;z-index:1;font-family:Georgia,serif;font-size:17px;line-height:1.7;text-shadow:0 2px 7px #0008;max-height:100%;overflow:hidden}
+.library-book-info{padding:11px;color:var(--lib-ink)}
+.library-book-info p{font-size:12px;line-height:1.7;margin:5px 0 8px;opacity:.75}
+.library-book-info .actions{margin-top:8px;gap:6px}
+.library-book-info .actions button{font-size:11px;padding:8px 6px;min-height:36px;flex:1 1 40%}
+.library-book-count{font-size:11px;opacity:.7}
+#blWorkspace .panel{background:#fffefa}
+#blReader{background:#fffefa;border-radius:14px;padding:14px;min-height:180px}
+#blReader .reader-content{font-family:Georgia,"Times New Roman",serif;color:#303a33}
+@media(max-width:420px){#blBooks.library-book-grid{gap:9px}.library-book-cover{height:155px;padding:10px}.library-book-cover strong{font-size:15px}.library-book-info{padding:9px}}
+
 </style>
 </head>
 <body>
@@ -290,8 +314,14 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <p class="hint">الأهداف الافتراضية للمقارنة: الذكر 1000 مرة، القرآن صفحة، التفسير جلسة مسجلة، البرمجة 30 دقيقة، الصدقة تسجيل أي مساهمة، والرياضة تحقيق أهداف الضغط والبطن أو تسجيل جري. يمكنك اعتبارها مؤشرات أولية وليست أحكامًا على جودة العبادة.</p>
 </section>
 <section id="library" hidden>
- <div class="panel">
-  <div class="section-head"><div><h2>📚 مكتبتي الخاصة</h2><p class="hint">أنشئ كتبك بنفسك، ونظّمها في أبواب وفصول ومباحث ومطالب، واكتب محتواها داخل المكتبة.</p></div><span class="pill">مكتبتك الجديدة</span></div>
+ <div class="library-shelf" id="libraryShelf">
+  <div class="section-head"><div><h2>📚 مكتبتي الخاصة</h2><p class="hint">مكتبتك الرقمية؛ أغلفة كتب وخلفيات قابلة للتخصيص مع الاحتفاظ بفهرسك ومحتوياتك.</p></div><span class="pill">مكتبتي</span></div>
+  <div class="library-tools">
+   <span class="library-tools-title">🎨 مظهر المكتبة</span>
+   <button type="button" class="secondary" data-bl-theme="cream">كريمي</button><button type="button" class="secondary" data-bl-theme="sage">أخضر هادئ</button><button type="button" class="secondary" data-bl-theme="night">داكن</button><button type="button" class="secondary" data-bl-theme="paper">ورقي</button>
+   <button type="button" class="secondary" id="blBgUpload">🖼️ صورة خلفية</button><button type="button" class="secondary" id="blBgReset">إلغاء الخلفية</button>
+   <input id="blBgFile" type="file" accept="image/*" hidden>
+  </div>
   <div class="cards" id="bookLibraryStats"></div>
  </div>
  <div class="panel">
@@ -397,6 +427,9 @@ const checks=['morningDone','eveningDone'];
 const struggleChecks=['str1','str2','str3','str4','str5','str6','str7','str8'];
 const reviewFields=['reviewWhat','reviewResist','reviewImprove','reviewRating'];
 const $=id=>document.getElementById(id);
+function localDateKey(date=new Date()){
+ return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+}
 const quarterIds=['quarterQuran','quarterDhikr','quarterTafsir','quarterNawafil'];
 let customStruggles=[];
 let state=read();
@@ -511,7 +544,7 @@ function renderProgress(){
  ];
  $('activityStats').innerHTML=activity.map(([n,v])=>`<div class="stat"><div class="small">${n}</div><div class="num">${fmt(v)}</div></div>`).join('');
 }
-$('date').value=new Date().toLocaleDateString('en-CA');$('target').value=state.target;
+$('date').value=localDateKey();$('target').value=state.target;
 if(state.days[$('date').value]){dhikr.forEach(([id])=>$(id).value=Number(state.days[$('date').value][id])||0);customStruggles=Array.isArray(state.days[$('date').value].customStruggles)?state.days[$('date').value].customStruggles.slice():[];}
 $('save').onclick=()=>{
  const date=$('date').value;if(!date){alert('اختر التاريخ أولًا.');return}
@@ -527,7 +560,7 @@ $('save').onclick=()=>{
 };
 $('clear').onclick=()=>{dhikr.forEach(([id])=>$(id).value=0);fields.forEach(id=>{if($(id))$(id).value=''});checks.forEach(id=>$(id).checked=false);renderProgress()};
 $('filterDate').onchange=renderHistory;$('clearFilter').onclick=()=>{$('filterDate').value='';renderHistory()};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({...state,farm:readFarm(),englishLog:readEnglish(),bookLibrary:readBookLibraryData()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='daily-journey-backup.json';a.click();URL.revokeObjectURL(url)};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({...state,farm:readFarm(),englishLog:readEnglish(),bookLibrary:readBookLibraryData(),libraryTheme:localStorage.getItem('rahilati_library_theme_v1')||'cream',libraryBackground:localStorage.getItem('rahilati_library_bg_v1')||''},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='daily-journey-backup.json';a.click();URL.revokeObjectURL(url)};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{
  const file=e.target.files&&e.target.files[0]; if(!file)return;
@@ -536,7 +569,7 @@ $('importFile').onchange=async e=>{
   if(!imported||typeof imported!=='object'||!imported.days||typeof imported.days!=='object')throw new Error('invalid');
   if(!confirm('استعادة النسخة ستستبدل البيانات الحالية. هل تريد المتابعة؟'))return;
   state={target:Math.max(1,Math.floor(Number(imported.target)||14500)),days:imported.days};
-  persist(); if(imported.farm && typeof imported.farm==='object') localStorage.setItem(FARM_KEY,JSON.stringify(imported.farm)); if(Array.isArray(imported.englishLog)) localStorage.setItem(ENG_KEY,JSON.stringify(imported.englishLog)); if(imported.bookLibrary && Array.isArray(imported.bookLibrary.books)) localStorage.setItem(BOOK_LIBRARY_KEY,JSON.stringify(imported.bookLibrary)); alert('تمت استعادة النسخة الاحتياطية بنجاح.'); location.reload();
+  persist(); if(imported.farm && typeof imported.farm==='object') localStorage.setItem(FARM_KEY,JSON.stringify(imported.farm)); if(Array.isArray(imported.englishLog)) localStorage.setItem(ENG_KEY,JSON.stringify(imported.englishLog)); if(imported.bookLibrary && Array.isArray(imported.bookLibrary.books)) localStorage.setItem(BOOK_LIBRARY_KEY,JSON.stringify(imported.bookLibrary)); if(imported.libraryTheme) localStorage.setItem('rahilati_library_theme_v1',imported.libraryTheme); if(typeof imported.libraryBackground==='string') { if(imported.libraryBackground) localStorage.setItem('rahilati_library_bg_v1',imported.libraryBackground); else localStorage.removeItem('rahilati_library_bg_v1'); } alert('تمت استعادة النسخة الاحتياطية بنجاح.'); location.reload();
  }catch(err){alert('ملف النسخة الاحتياطية غير صالح.');}
  e.target.value='';
 };
@@ -633,7 +666,7 @@ function saveEnglish(){localStorage.setItem(ENG_KEY,JSON.stringify(englishLog));
 function renderEnglish(){const total=englishLog.reduce((a,x)=>a+(Number(x.minutes)||0),0),days=new Set(englishLog.map(x=>x.date)).size;$('engStats').innerHTML=`<div class="stat"><div class="small">إجمالي وقت التعلم</div><div class="num">${total} دقيقة</div></div><div class="stat"><div class="small">أيام المذاكرة</div><div class="num">${days}</div></div><div class="stat"><div class="small">عدد التسجيلات</div><div class="num">${englishLog.length}</div></div>`;$('engHistory').innerHTML=englishLog.length?englishLog.slice().reverse().map(x=>`<article class="history-day"><div class="history-head"><strong>${esc(x.date)} — ${esc(x.skill)}</strong><span class="pill">${Number(x.minutes)||0} دقيقة</span></div><div class="history-body"><p>${esc(x.learned||'')}</p>${x.words?`<p><strong>كلمات وجمل:</strong><br>${esc(x.words)}</p>`:''}<button class="danger" data-eng-delete="${esc(x.id)}">حذف التسجيل</button></div></article>`).join(''):'<p class="hint">لم تسجل مذاكرة بعد. ابدأ بتسجيل أول جلسة.</p>';}
 $('engSave').onclick=()=>{const date=$('engDate').value,minutes=Number($('engMinutes').value||0);if(!date)return alert('اختر التاريخ');if(minutes<0||!Number.isFinite(minutes))return alert('راجع مدة التعلم');englishLog.push({id:'e'+Date.now(),date,minutes,skill:$('engSkill').value,learned:$('engLearned').value.trim(),words:$('engWords').value.trim()});saveEnglish();$('engMinutes').value='';$('engLearned').value='';$('engWords').value='';renderEnglish();alert('تم حفظ مذاكرة الإنجليزية');};
 document.addEventListener('click',e=>{const id=e.target.closest('[data-eng-delete]')?.dataset.engDelete;if(!id)return;if(!confirm('تحذف تسجيل المذاكرة؟'))return;englishLog=englishLog.filter(x=>x.id!==id);saveEnglish();renderEnglish();});
-$('engDate').value=new Date().toLocaleDateString('en-CA');renderEnglish();
+$('engDate').value=localDateKey();renderEnglish();
 const originalSwitchPage=switchPage;
 switchPage=function(page){originalSwitchPage(page);if(page==='farm')renderFarm();if(page==='language')renderEnglish();};
 </script>
@@ -732,51 +765,66 @@ switchPage=function(page){originalSwitchPage(page);if(page==='farm')renderFarm()
 
 
 <script>
-// تحديث اليوم تلقائيًا عند منتصف الليل، مع إبقاء سجلات الأيام السابقة محفوظة.
+// تحديث التاريخ تلقائيًا عند منتصف الليل، مع تحميل سجل اليوم الجديد دون المساس بالأيام السابقة.
 (function(){
-  const todayKey = () => {
-    const n = new Date();
-    return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0');
-  };
-  let trackedToday = todayKey();
+  let trackedToday = localDateKey();
 
   function loadSelectedDay(){
     const date = $('date').value;
     const d = state.days[date] || {};
+
+    // كل خانة يومية تُحمّل من سجل التاريخ المختار؛ واليوم الجديد يبدأ فارغًا.
     dhikr.forEach(([id]) => { if($(id)) $(id).value = Number(d[id]) || 0; });
     fields.forEach(id => { if($(id)) $(id).value = d[id] ?? ''; });
     checks.forEach(id => { if($(id)) $(id).checked = !!d[id]; });
     struggleChecks.forEach(id => { if($(id)) $(id).checked = !!d.struggles?.[id]; });
     reviewFields.forEach(id => { if($(id)) $(id).value = d[id] ?? ''; });
+
     customStruggles = Array.isArray(d.customStruggles) ? d.customStruggles.slice() : [];
+    if($('customStruggle')) $('customStruggle').value = '';
     renderCustomStruggles();
+
     quarterIds.forEach(id => { if($(id)) $(id).checked = !!d.quarters?.[id]; });
     updateQuarterProgress();
     loadExtraForDate();
+
     if(typeof syncButtons === 'function') syncButtons();
     if(typeof renderProgress === 'function') renderProgress();
+    if(typeof renderAnalytics === 'function' && !$('analytics').hidden) renderAnalytics();
   }
 
   function checkForNewDay(){
-    const nowToday = todayKey();
+    const nowToday = localDateKey();
     if(nowToday === trackedToday) return;
+
     const oldTracked = trackedToday;
     trackedToday = nowToday;
-    // لا نغيّر التاريخ إذا كان المستخدم يتصفح يومًا قديمًا بنفسه.
-    if($('date').value === oldTracked){
+
+    // لا نغيّر التاريخ لو كان المستخدم قد اختار عمدًا يومًا قديمًا.
+    // عند الانتقال الطبيعي من اليوم السابق إلى الجديد، نفتح سجل اليوم الجديد.
+    if($('date').value === oldTracked || !$('date').value){
       $('date').value = nowToday;
       $('date').dispatchEvent(new Event('change', {bubbles:true}));
       loadSelectedDay();
     }
-    if($('engDate') && $('engDate').value === oldTracked) $('engDate').value = nowToday;
+
+    if($('engDate') && (!$('engDate').value || $('engDate').value === oldTracked)){
+      $('engDate').value = nowToday;
+    }
   }
 
-  // تحميل منظم عند فتح التطبيق، ثم فحص التاريخ دوريًا حتى لو ظل التطبيق مفتوحًا.
+  // توحيد التاريخ عند فتح التطبيق، ثم الفحص دوريًا وعند العودة من الخلفية.
+  if(!$('date').value) $('date').value = localDateKey();
+  if(!$('engDate').value) $('engDate').value = localDateKey();
+  trackedToday = localDateKey();
   loadSelectedDay();
-  setInterval(checkForNewDay, 15000);
-  document.addEventListener('visibilitychange', () => { if(!document.hidden) checkForNewDay(); });
+
+  setInterval(checkForNewDay, 10000);
+  document.addEventListener('visibilitychange', () => {
+    if(!document.hidden) checkForNewDay();
+  });
   window.addEventListener('pageshow', checkForNewDay);
-})();
+})(); 
 </script>
 
 
@@ -796,11 +844,15 @@ function renderBookLibrary(){
  $('bookLibraryStats').innerHTML=[['إجمالي الكتب',bookLibrary.books.length],['الأبواب والفصول والعناوين',totalNodes]].map(([a,b])=>`<div class="stat"><div class="small">${a}</div><div class="num">${b}</div></div>`).join('');
  const q=($('blSearch').value||'').trim().toLowerCase();
  const shown=bookLibrary.books.filter(b=>(b.title+' '+(b.author||'')+' '+(b.category||'')).toLowerCase().includes(q));
- $('blBooks').innerHTML=shown.length?shown.map(b=>`<article class="history-day"><div class="history-head"><strong>📘 ${esc(b.title)}</strong><span class="pill">${countBookNodes(b.nodes||[])} عنوان</span></div><div class="history-body"><p>${esc(b.author||'مؤلف غير محدد')}${b.category?' • '+esc(b.category):''}</p><div class="actions"><button data-bl-open="${b.id}">فتح الكتاب</button><button class="secondary" data-bl-rename="${b.id}">تعديل البيانات</button><button class="danger" data-bl-delete="${b.id}">حذف الكتاب</button></div></div></article>`).join(''):'<div class="empty">لا توجد كتب بعد. أنشئ أول كتاب من النموذج أعلاه.</div>';
+ $('blBooks').classList.add('library-book-grid');
+ $('blBooks').innerHTML=shown.length?shown.map(b=>{const themes={green:['#315e4b','#173b30','#fff'],blue:['#385b7b','#1c344d','#fff'],burgundy:['#884b52','#49232e','#fff'],sand:['#b28c55','#72502c','#fff']};const t=themes[b.coverTheme]||themes.green;const cover=b.coverImage?`background-image:linear-gradient(#0002,#0003),url("${b.coverImage}")`:`--cover-a:${t[0]};--cover-b:${t[1]};--cover-ink:${t[2]}`;return `<article class="library-book-card" style="--book-bg:${b.bookBg||'#fffdf8'}"><div class="library-book-cover" style="${cover}"><strong>${esc(b.title)}</strong></div><div class="library-book-info"><strong>${esc(b.title)}</strong><p>${esc(b.author||'مؤلف غير محدد')}${b.category?' • '+esc(b.category):''}</p><div class="library-book-count">${countBookNodes(b.nodes||[])} عنوان في الفهرس</div><div class="actions"><button data-bl-open="${b.id}">فتح الكتاب</button><button class="secondary" data-bl-cover="${b.id}">تغيير الغلاف</button><button class="secondary" data-bl-booktheme="${b.id}">لون الكتاب</button><button class="secondary" data-bl-rename="${b.id}">تعديل البيانات</button><button class="danger" data-bl-delete="${b.id}">حذف</button></div></div></article>`}).join(''):'<div class="empty">لا توجد كتب بعد. أنشئ أول كتاب من النموذج أعلاه.</div>';
  $('blBooks').querySelectorAll('[data-bl-open]').forEach(x=>x.onclick=()=>openLibraryBook(x.dataset.blOpen));
+ $('blBooks').querySelectorAll('[data-bl-cover]').forEach(x=>x.onclick=()=>{pendingCoverBookId=x.dataset.blCover;$('blCoverFile').click()});
+ $('blBooks').querySelectorAll('[data-bl-booktheme]').forEach(x=>x.onclick=()=>{const b=findBook(x.dataset.blBooktheme);if(!b)return;const themes=['green','blue','burgundy','sand'];b.coverTheme=themes[(themes.indexOf(b.coverTheme||'green')+1)%themes.length];const bgs=['#fffdf8','#f0f5fb','#fbf0f1','#f8f1e5'];b.bookBg=bgs[themes.indexOf(b.coverTheme)];saveBookLibrary();renderBookLibrary()});
  $('blBooks').querySelectorAll('[data-bl-rename]').forEach(x=>x.onclick=()=>{const b=findBook(x.dataset.blRename);if(!b)return;const title=prompt('اسم الكتاب:',b.title);if(title===null)return;const author=prompt('اسم المؤلف:',b.author||'');if(author===null)return;const category=prompt('التصنيف:',b.category||'');if(category===null)return;b.title=title.trim()||b.title;b.author=author.trim();b.category=category.trim();saveBookLibrary();renderBookLibrary()});
  $('blBooks').querySelectorAll('[data-bl-delete]').forEach(x=>x.onclick=()=>{const b=findBook(x.dataset.blDelete);if(b&&confirm('حذف الكتاب وكل محتوياته؟')){bookLibrary.books=bookLibrary.books.filter(y=>y.id!==b.id);saveBookLibrary();$('blWorkspace').classList.add('hidden');$('blEditorPanel').classList.add('hidden');renderBookLibrary()}});
 }
+
 function openLibraryBook(id){activeBookId=id;activeNodeId=null;editingNodeId=null;const b=findBook(id);if(!b)return;$('blWorkspace').classList.remove('hidden');$('blEditorPanel').classList.add('hidden');$('blCurrentTitle').textContent=b.title;$('blCurrentMeta').textContent=(b.author||'')+(b.category?' • '+b.category:'');renderBookTree();$('blReader').innerHTML='<div class="empty">اختر عنوانًا من الفهرس لقراءة محتواه.</div>';$('blWorkspace').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderBookTree(){const b=findBook(activeBookId);if(!b)return;let html='';function walk(nodes,depth){for(const n of nodes||[]){const level=Math.min(depth,3);html+=`<div style="padding-right:${depth*12}px;border-right:2px solid #e1eae4;margin:6px 0 6px ${Math.max(0,depth*2)}px"><div class="row" style="gap:5px;align-items:center"><button class="secondary" style="flex:1;text-align:right;min-height:38px;padding:8px 10px;${activeNodeId===n.id?'background:#176b55;color:white':''}" data-bl-read="${n.id}">${esc(n.title)}</button><button class="small secondary" data-bl-edit="${n.id}" title="تحرير">✎</button>${depth<3?`<button class="small secondary" data-bl-child="${n.id}" title="إضافة عنصر تحته">＋</button>`:''}<button class="small danger" data-bl-remove="${n.id}" title="حذف">×</button></div></div>`;walk(n.children||[],depth+1)}}walk(b.nodes||[],0);$('blTree').innerHTML=html||'<p class="hint">لم تضف أبوابًا بعد. اضغط «إضافة باب جديد» للبدء.</p>';
  $('blTree').querySelectorAll('[data-bl-read]').forEach(x=>x.onclick=()=>readLibraryNode(x.dataset.blRead));
@@ -813,6 +865,16 @@ function addLibraryChild(parentId){const b=findBook(activeBookId),r=b&&getBookNo
 function deleteLibraryNode(id){const b=findBook(activeBookId),r=b&&getBookNode(b.nodes,id);if(!r)return;if(!confirm('حذف هذا العنوان وكل العناوين الموجودة تحته؟'))return;const arr=r.parent?r.parent.children:b.nodes;arr.splice(arr.findIndex(n=>n.id===id),1);if(activeNodeId===id)activeNodeId=null;saveBookLibrary();renderBookTree();$('blReader').innerHTML='<div class="empty">تم حذف القسم.</div>'}
 function editLibraryNode(id){const b=findBook(activeBookId),r=b&&getBookNode(b.nodes,id);if(!r)return;editingNodeId=id;$('blEditorHeading').textContent='تحرير '+(r.node.kind||'القسم');$('blNodeTitle').value=r.node.title;$('blEditor').innerHTML=r.node.content||'';$('blEditorPanel').classList.remove('hidden');$('blEditorPanel').scrollIntoView({behavior:'smooth',block:'start'})}
 function saveLibraryNode(){const b=findBook(activeBookId),r=b&&getBookNode(b.nodes,editingNodeId);if(!r)return;r.node.title=$('blNodeTitle').value.trim()||'بدون عنوان';r.node.content=$('blEditor').innerHTML;saveBookLibrary();$('blEditorPanel').classList.add('hidden');activeNodeId=editingNodeId;renderBookTree();readLibraryNode(editingNodeId)}
+let pendingCoverBookId=null;
+const libraryThemes={cream:{bg:'#f5f0e5',ink:'#35443b'},sage:{bg:'#e8f0e8',ink:'#294638'},night:{bg:'#26332f',ink:'#f4f0e5'},paper:{bg:'#eee4d2',ink:'#51402e'}};
+function applyLibraryTheme(name){const t=libraryThemes[name]||libraryThemes.cream;const shelf=$('libraryShelf');shelf.style.setProperty('--lib-bg',t.bg);shelf.style.setProperty('--lib-ink',t.ink);shelf.style.backgroundImage='';try{localStorage.setItem('rahilati_library_theme_v1',name)}catch(e){}}
+document.querySelectorAll('[data-bl-theme]').forEach(btn=>btn.onclick=()=>applyLibraryTheme(btn.dataset.blTheme));
+try{applyLibraryTheme(localStorage.getItem('rahilati_library_theme_v1')||'cream');const savedBg=localStorage.getItem('rahilati_library_bg_v1');if(savedBg)$('libraryShelf').style.backgroundImage=`linear-gradient(#ffffffb0,#ffffffb0),url("${savedBg}")`}catch(e){}
+function compressLibraryImage(file,maxW,maxH,quality){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,maxW/img.width,maxH/img.height);const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality))};img.src=reader.result};reader.readAsDataURL(file)})}
+$('blBgUpload').onclick=()=>$('blBgFile').click();
+$('blBgReset').onclick=()=>{localStorage.removeItem('rahilati_library_bg_v1');$('libraryShelf').style.backgroundImage='';applyLibraryTheme(localStorage.getItem('rahilati_library_theme_v1')||'cream')};
+$('blBgFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const data=await compressLibraryImage(f,1400,1000,.68);localStorage.setItem('rahilati_library_bg_v1',data);$('libraryShelf').style.backgroundImage=`linear-gradient(#ffffffb0,#ffffffb0),url("${data}")`}catch(err){alert('تعذر تحميل صورة الخلفية.')}e.target.value=''};
+$('blCoverFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f||!pendingCoverBookId)return;try{const data=await compressLibraryImage(f,520,760,.76);const b=findBook(pendingCoverBookId);if(b){b.coverImage=data;saveBookLibrary();renderBookLibrary()}}catch(err){alert('تعذر تحميل الغلاف.')}pendingCoverBookId=null;e.target.value=''};
 $('blCreate').onclick=()=>{const title=$('blTitle').value.trim();if(!title){alert('اكتب اسم الكتاب أولًا.');return}const b={id:bookUid(),title,author:$('blAuthor').value.trim(),category:$('blCategory').value.trim(),nodes:[],createdAt:new Date().toISOString()};bookLibrary.books.unshift(b);saveBookLibrary();['blTitle','blAuthor','blCategory'].forEach(id=>$(id).value='');renderBookLibrary();openLibraryBook(b.id)};
 $('blSearch').oninput=renderBookLibrary;
 $('blBack').onclick=()=>{$('blWorkspace').classList.add('hidden');$('blEditorPanel').classList.add('hidden');activeBookId=null;renderBookLibrary()};
