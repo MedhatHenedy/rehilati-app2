@@ -1,7 +1,8 @@
 
-const CACHE_NAME = "rahilati-pwa-v3-library";
 
-const CORE = [
+const CACHE_NAME = "rahilati-pwa-v4";
+
+const CORE_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
@@ -9,69 +10,114 @@ const CORE = [
   "./icons/icon-512.png"
 ];
 
+// تثبيت النسخة الجديدة
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE))
-      .then(() => self.skipWaiting())
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+
+      for (const file of CORE_FILES) {
+        try {
+          const response = await fetch(file, {
+            cache: "reload"
+          });
+
+          if (response.ok) {
+            await cache.put(file, response);
+          }
+        } catch (error) {
+          console.log("تعذر تحميل:", file);
+        }
+      }
+
+      await self.skipWaiting();
+    })()
   );
 });
 
+// تفعيل النسخة الجديدة وحذف الكاش القديم
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key =>
-          key.startsWith("rahilati-pwa-") &&
-          key !== CACHE_NAME
-        ).map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
+    (async () => {
+      const keys = await caches.keys();
+
+      await Promise.all(
+        keys
+          .filter(key =>
+            key.startsWith("rahilati-pwa-") &&
+            key !== CACHE_NAME
+          )
+          .map(key => caches.delete(key))
+      );
+
+      await self.clients.claim();
+    })()
   );
 });
 
+// تحميل الصفحات والملفات
 self.addEventListener("fetch", event => {
   const request = event.request;
 
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+
   if (url.origin !== self.location.origin) return;
 
+  // الصفحة الرئيسية: نحاول تحميل أحدث نسخة أولًا
   if (
     request.mode === "navigate" ||
-    url.pathname.endsWith("/index.html")
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/")
   ) {
     event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME)
-              .then(cache => cache.put(request, copy));
+      (async () => {
+        const cache = await caches.open(CACHE_NAME);
+
+        try {
+          const response = await fetch(request, {
+            cache: "no-store"
+          });
+
+          if (response.ok) {
+            await cache.put("./index.html", response.clone());
+            return response;
           }
-          return response;
-        })
-        .catch(() =>
-          caches.match(request)
-            .then(cached => cached || caches.match("./index.html"))
-        )
+        } catch (error) {
+          console.log("استخدام النسخة المحفوظة");
+        }
+
+        return (
+          await cache.match(request) ||
+          await cache.match("./index.html") ||
+          Response.error()
+        );
+      })()
     );
+
     return;
   }
 
+  // باقي الملفات
   event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const saved = await cache.match(request);
 
-      return fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put(request, copy));
+      if (saved) return saved;
+
+      try {
+        const response = await fetch(request);
+
+        if (response.ok) {
+          await cache.put(request, response.clone());
         }
+
         return response;
-      });
-    })
+      } catch (error) {
+        return Response.error();
+      }
+    })()
   );
 });
