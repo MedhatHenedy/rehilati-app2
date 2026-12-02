@@ -149,6 +149,8 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 .goal-week-caption{font-size:12px;color:var(--muted);margin:4px 0 12px}
 @media(max-width:560px){.goal-category-grid{grid-template-columns:1fr}.goal-add-row select{max-width:92px}}
 
+
+.whole-book h2{margin-top:28px;border-bottom:1px solid #dce5de;padding-bottom:7px}.whole-book h3{margin-top:22px;color:#315b45}.whole-book h4{margin-top:18px}
 </style>
 </head>
 <body>
@@ -414,7 +416,8 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
  <div id="blWorkspace" class="hidden">
   <div class="panel">
    <div class="section-head"><div><h2 id="blCurrentTitle">عنوان الكتاب</h2><p class="hint" id="blCurrentMeta"></p></div><button class="secondary" id="blBack">رجوع إلى الكتب</button></div>
-   <div class="actions"><button id="blAddRoot">＋ إضافة باب جديد</button><button class="secondary" id="blImportWord">استيراد Word كفصل</button><input id="blWordFile" type="file" accept=".docx" hidden></div>
+   <div class="actions"><button id="blAddRoot">＋ إضافة باب جديد</button><button class="secondary" id="blImportWord">استيراد Word كفصل</button><button class="secondary" id="blShowFull">📖 عرض الكتاب كاملًا</button><button class="secondary" id="blExportPdf">📄 تصدير الكتاب PDF</button><button id="blMarkFinished">✓ تحديد أنني أنهيت الكتاب</button><input id="blWordFile" type="file" accept=".docx" hidden></div>
+   <p class="hint" id="blFinishedStatus"></p>
    <div class="hint">لإضافة فصل أو مبحث أو مطلب، استخدم زر الإضافة الموجود بجوار العنصر الأب المقصود. بذلك يظل كل فصل مستقلًا عن الفصل الآخر.</div>
   </div>
   <div class="two" style="align-items:start">
@@ -471,10 +474,17 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <section id="language" hidden>
  <div class="panel">
   <h2>🇬🇧 متابعة تعلم الإنجليزية</h2>
-  <p class="hint">سجّل مذاكرتك اليومية والمهارة التي تدربت عليها، واحتفظ بما تعلمته.</p>
+  <p class="hint">خطط لما تريد تعلمه في بداية اليوم، ثم سجّل في نهايته ما تعلمته فعلًا.</p>
   <div class="two"><div class="field"><label>التاريخ</label><input id="engDate" type="date"></div><div class="field"><label>مدة التعلم بالدقائق</label><input id="engMinutes" type="number" min="0" placeholder="مثال: 30"></div></div>
+  <div class="panel" style="background:#f5faf7">
+   <h3>🎯 أهداف تعلم اليوم</h3>
+   <p class="hint">اكتب كل موضوع أو مهارة تريد تعلمها اليوم، ثم علّم عليها عند إنجازها.</p>
+   <div class="inline-add"><input id="engGoalInput" placeholder="مثال: حفظ 10 كلمات جديدة أو دراسة زمن المضارع"><button type="button" id="engGoalAdd">إضافة هدف</button></div>
+   <div id="engGoalList"></div>
+   <p class="hint" id="engGoalProgress"></p>
+  </div>
   <div class="field"><label>المهارة التي تدربت عليها</label><select id="engSkill"><option>مفردات وكلمات</option><option>قواعد</option><option>استماع</option><option>قراءة</option><option>محادثة ونطق</option><option>كتابة</option><option>مراجعة عامة</option></select></div>
-  <div class="field"><label>ماذا تعلمت اليوم؟</label><textarea id="engLearned" placeholder="اكتب الدرس أو الموضوع الذي ذاكرته"></textarea></div>
+  <div class="field"><label>📝 في نهاية اليوم: ماذا تعلمت فعلًا؟</label><textarea id="engLearned" placeholder="اكتب ما تعلمته، وما أصبح أسهل بالنسبة لك، وما تحتاج إلى مراجعته"></textarea></div>
   <div class="field"><label>كلمات أو جمل جديدة (اختياري)</label><textarea id="engWords" placeholder="الكلمة بالإنجليزية — معناها بالعربية"></textarea></div>
   <button id="engSave" style="width:100%">حفظ مذاكرة اليوم</button>
  </div>
@@ -637,7 +647,7 @@ $('save').onclick=()=>{
 };
 $('clear').onclick=()=>{dhikr.forEach(([id])=>$(id).value=0);fields.forEach(id=>{if($(id))$(id).value=''});checks.forEach(id=>$(id).checked=false);renderProgress()};
 $('filterDate').onchange=renderHistory;$('clearFilter').onclick=()=>{$('filterDate').value='';renderHistory()};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({...state,farm:readFarm(),englishLog:readEnglish(),bookLibrary:readBookLibraryData(),libraryTheme:localStorage.getItem('rahilati_library_theme_v1')||'cream',libraryBackground:localStorage.getItem('rahilati_library_bg_v1')||''},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='daily-journey-backup.json';a.click();URL.revokeObjectURL(url)};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({...state,farm:readFarm(),englishLog:readEnglish(),englishDailyGoals:JSON.parse(localStorage.getItem('english_daily_goals_v1')||'{}'),bookLibrary:readBookLibraryData(),libraryTheme:localStorage.getItem('rahilati_library_theme_v1')||'cream',libraryBackground:localStorage.getItem('rahilati_library_bg_v1')||''},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='daily-journey-backup.json';a.click();URL.revokeObjectURL(url)};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{
  const file=e.target.files&&e.target.files[0]; if(!file)return;
@@ -646,7 +656,7 @@ $('importFile').onchange=async e=>{
   if(!imported||typeof imported!=='object'||!imported.days||typeof imported.days!=='object')throw new Error('invalid');
   if(!confirm('استعادة النسخة ستستبدل البيانات الحالية. هل تريد المتابعة؟'))return;
   state={target:Math.max(1,Math.floor(Number(imported.target)||14500)),days:imported.days,weeklyPlans:imported.weeklyPlans&&typeof imported.weeklyPlans==='object'?imported.weeklyPlans:{}};
-  persist(); if(imported.farm && typeof imported.farm==='object') localStorage.setItem(FARM_KEY,JSON.stringify(imported.farm)); if(Array.isArray(imported.englishLog)) localStorage.setItem(ENG_KEY,JSON.stringify(imported.englishLog)); if(imported.bookLibrary && Array.isArray(imported.bookLibrary.books)) localStorage.setItem(BOOK_LIBRARY_KEY,JSON.stringify(imported.bookLibrary)); if(imported.libraryTheme) localStorage.setItem('rahilati_library_theme_v1',imported.libraryTheme); if(typeof imported.libraryBackground==='string') { if(imported.libraryBackground) localStorage.setItem('rahilati_library_bg_v1',imported.libraryBackground); else localStorage.removeItem('rahilati_library_bg_v1'); } alert('تمت استعادة النسخة الاحتياطية بنجاح.'); location.reload();
+  persist(); if(imported.farm && typeof imported.farm==='object') localStorage.setItem(FARM_KEY,JSON.stringify(imported.farm)); if(Array.isArray(imported.englishLog)) localStorage.setItem(ENG_KEY,JSON.stringify(imported.englishLog)); if(imported.englishDailyGoals && typeof imported.englishDailyGoals==='object') localStorage.setItem('english_daily_goals_v1',JSON.stringify(imported.englishDailyGoals)); if(imported.bookLibrary && Array.isArray(imported.bookLibrary.books)) localStorage.setItem(BOOK_LIBRARY_KEY,JSON.stringify(imported.bookLibrary)); if(imported.libraryTheme) localStorage.setItem('rahilati_library_theme_v1',imported.libraryTheme); if(typeof imported.libraryBackground==='string') { if(imported.libraryBackground) localStorage.setItem('rahilati_library_bg_v1',imported.libraryBackground); else localStorage.removeItem('rahilati_library_bg_v1'); } alert('تمت استعادة النسخة الاحتياطية بنجاح.'); location.reload();
  }catch(err){alert('ملف النسخة الاحتياطية غير صالح.');}
  e.target.value='';
 };
@@ -898,6 +908,26 @@ switchPage=function(page){originalSwitchPage(page);if(page==='farm')renderFarm()
 </script>
 
 
+
+<script>
+// أهداف الإنجليزية اليومية: سجل مستقل حسب التاريخ، مع حفظ ما تعلمه المستخدم في نهاية اليوم.
+(function(){
+ const KEY='english_daily_goals_v1';
+ const $e=id=>document.getElementById(id);
+ const dateEl=$e('engDate');if(!dateEl)return;
+ let plans={};try{plans=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){plans={}}
+ function dateKey(){return dateEl.value|| (typeof localDateKey==='function'?localDateKey():'')}
+ function save(){localStorage.setItem(KEY,JSON.stringify(plans))}
+ function record(){const k=dateKey();plans[k]=Array.isArray(plans[k])?plans[k]:[];return plans[k]}
+ function render(){const list=record(),done=list.filter(x=>x.done).length;$e('engGoalList').innerHTML=list.length?list.map(x=>`<label class="custom-item" style="gap:9px"><input type="checkbox" data-eng-goal-check="${x.id}" ${x.done?'checked':''}><span style="flex:1;${x.done?'text-decoration:line-through;color:#89958d':''}">${esc(x.text)}</span><button type="button" class="danger" data-eng-goal-delete="${x.id}">حذف</button></label>`).join(''):'<p class="hint">لم تضف أهدافًا لهذا اليوم بعد.</p>';$e('engGoalProgress').textContent=`أنجزت ${done} من ${list.length} أهداف اليوم`}
+ $e('engGoalAdd').onclick=()=>{const text=$e('engGoalInput').value.trim();if(!text)return alert('اكتب هدف التعلم أولًا.');record().push({id:'eg'+Date.now()+Math.random().toString(36).slice(2,5),text,done:false});save();$e('engGoalInput').value='';render()};
+ $e('engGoalInput').addEventListener('keydown',e=>{if(e.key==='Enter')$e('engGoalAdd').click()});
+ document.addEventListener('change',e=>{const id=e.target.dataset.engGoalCheck;if(!id)return;const item=record().find(x=>x.id===id);if(item){item.done=e.target.checked;save();render()}});
+ document.addEventListener('click',e=>{const id=e.target.closest('[data-eng-goal-delete]')?.dataset.engGoalDelete;if(!id)return;if(!confirm('تحذف هدف التعلم؟'))return;plans[dateKey()]=record().filter(x=>x.id!==id);save();render()});
+ dateEl.addEventListener('change',render);render();
+})();
+</script>
+
 <script>
 // مكتبة الكتب الجديدة: تخزين مستقل عن سجلات المتابعة، وتدخل ضمن النسخة الاحتياطية العامة.
 const BOOK_LIBRARY_KEY='rahilati_personal_books_v1';
@@ -915,7 +945,7 @@ function renderBookLibrary(){
  const q=($('blSearch').value||'').trim().toLowerCase();
  const shown=bookLibrary.books.filter(b=>(b.title+' '+(b.author||'')+' '+(b.category||'')).toLowerCase().includes(q));
  $('blBooks').classList.add('library-book-grid');
- $('blBooks').innerHTML=shown.length?shown.map(b=>{const themes={green:['#315e4b','#173b30','#fff'],blue:['#385b7b','#1c344d','#fff'],burgundy:['#884b52','#49232e','#fff'],sand:['#b28c55','#72502c','#fff']};const t=themes[b.coverTheme]||themes.green;const cover=b.coverImage?'':`--cover-a:${t[0]};--cover-b:${t[1]};--cover-ink:${t[2]}`;return `<article class="library-book-card" style="--book-bg:${b.bookBg||'#fffdf8'}"><div class="library-book-cover" style="${cover}">${b.coverImage?`<img src="${b.coverImage}" alt="غلاف ${esc(b.title)}">`:''}<strong>${esc(b.title)}</strong></div><div class="library-book-info"><strong>${esc(b.title)}</strong><p>${esc(b.author||'مؤلف غير محدد')}${b.category?' • '+esc(b.category):''}</p><div class="library-book-count">${countBookNodes(b.nodes||[])} عنوان في الفهرس</div><div class="actions"><button data-bl-open="${b.id}">فتح الكتاب</button><button class="secondary" data-bl-cover="${b.id}">تغيير الغلاف</button><button class="secondary" data-bl-booktheme="${b.id}">لون الكتاب</button><button class="secondary" data-bl-rename="${b.id}">تعديل البيانات</button><button class="danger" data-bl-delete="${b.id}">حذف</button></div></div></article>`}).join(''):'<div class="empty">لا توجد كتب بعد. أنشئ أول كتاب من النموذج أعلاه.</div>';
+ $('blBooks').innerHTML=shown.length?shown.map(b=>{const themes={green:['#315e4b','#173b30','#fff'],blue:['#385b7b','#1c344d','#fff'],burgundy:['#884b52','#49232e','#fff'],sand:['#b28c55','#72502c','#fff']};const t=themes[b.coverTheme]||themes.green;const cover=b.coverImage?'':`--cover-a:${t[0]};--cover-b:${t[1]};--cover-ink:${t[2]}`;return `<article class="library-book-card" style="--book-bg:${b.bookBg||'#fffdf8'}"><div class="library-book-cover" style="${cover}">${b.coverImage?`<img src="${b.coverImage}" alt="غلاف ${esc(b.title)}">`:''}<strong>${esc(b.title)}</strong></div><div class="library-book-info"><strong>${esc(b.title)}</strong><p>${esc(b.author||'مؤلف غير محدد')}${b.category?' • '+esc(b.category):''}</p><div class="library-book-count">${countBookNodes(b.nodes||[])} عنوان في الفهرس ${b.finished?' • ✓ مكتمل':''}</div><div class="actions"><button data-bl-open="${b.id}">فتح الكتاب</button><button class="secondary" data-bl-cover="${b.id}">تغيير الغلاف</button><button class="secondary" data-bl-booktheme="${b.id}">لون الكتاب</button><button class="secondary" data-bl-rename="${b.id}">تعديل البيانات</button><button class="danger" data-bl-delete="${b.id}">حذف</button></div></div></article>`}).join(''):'<div class="empty">لا توجد كتب بعد. أنشئ أول كتاب من النموذج أعلاه.</div>';
  $('blBooks').querySelectorAll('[data-bl-open]').forEach(x=>x.onclick=()=>openLibraryBook(x.dataset.blOpen));
  $('blBooks').querySelectorAll('[data-bl-cover]').forEach(x=>x.onclick=()=>{pendingCoverBookId=x.dataset.blCover;$('blCoverFile').click()});
  $('blBooks').querySelectorAll('[data-bl-booktheme]').forEach(x=>x.onclick=()=>{const b=findBook(x.dataset.blBooktheme);if(!b)return;const themes=['green','blue','burgundy','sand'];b.coverTheme=themes[(themes.indexOf(b.coverTheme||'green')+1)%themes.length];const bgs=['#fffdf8','#f0f5fb','#fbf0f1','#f8f1e5'];b.bookBg=bgs[themes.indexOf(b.coverTheme)];saveBookLibrary();renderBookLibrary()});
@@ -923,7 +953,23 @@ function renderBookLibrary(){
  $('blBooks').querySelectorAll('[data-bl-delete]').forEach(x=>x.onclick=()=>{const b=findBook(x.dataset.blDelete);if(b&&confirm('حذف الكتاب وكل محتوياته؟')){bookLibrary.books=bookLibrary.books.filter(y=>y.id!==b.id);saveBookLibrary();$('blWorkspace').classList.add('hidden');$('blEditorPanel').classList.add('hidden');renderBookLibrary()}});
 }
 
-function openLibraryBook(id){activeBookId=id;activeNodeId=null;editingNodeId=null;const b=findBook(id);if(!b)return;$('blWorkspace').classList.remove('hidden');$('blEditorPanel').classList.add('hidden');$('blCurrentTitle').textContent=b.title;$('blCurrentMeta').textContent=(b.author||'')+(b.category?' • '+b.category:'');renderBookTree();$('blReader').innerHTML='<div class="empty">اختر عنوانًا من الفهرس لقراءة محتواه.</div>';$('blWorkspace').scrollIntoView({behavior:'smooth',block:'start'})}
+
+function bookHtmlNodes(nodes,depth=1){
+ let out='';
+ for(const n of nodes||[]){const tag=depth===1?'h2':depth===2?'h3':'h4';out+=`<section class="book-section"><${tag}>${esc(n.title)}</${tag}>${n.content||''}${bookHtmlNodes(n.children||[],Math.min(depth+1,4))}</section>`;}
+ return out;
+}
+function showWholeLibraryBook(){const b=findBook(activeBookId);if(!b)return;$('blReader').innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">${b.finished?'كتاب مكتمل':'عرض الكتاب'}</span><button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">أعلى الصفحة</button></div><article class="whole-book" style="line-height:2.1"><h1 style="text-align:center">${esc(b.title)}</h1><p style="text-align:center">${esc(b.author||'')}</p><hr>${bookHtmlNodes(b.nodes||[])||'<p class="hint">لم تتم إضافة محتويات للكتاب بعد.</p>'}</article>`;}
+function exportLibraryBookPdf(){
+ const b=findBook(activeBookId);if(!b)return;
+ const win=window.open('','_blank');
+ if(!win){alert('اسمح بفتح النوافذ المنبثقة حتى تتمكن من تصدير الكتاب PDF.');return;}
+ const body=`<header><h1>${esc(b.title)}</h1><p>${esc(b.author||'')}</p>${b.category?`<p>${esc(b.category)}</p>`:''}</header><hr>${bookHtmlNodes(b.nodes||[])}`;
+ win.document.open();win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(b.title)}</title><style>body{font-family:Tahoma,Arial,sans-serif;max-width:850px;margin:25px auto;padding:25px;line-height:2;color:#222}header{text-align:center;margin:35px 0 55px}header h1{font-size:28px}h2{font-size:22px;margin-top:35px;border-bottom:1px solid #bbb;padding-bottom:8px}h3{font-size:19px;margin-top:25px}h4{font-size:17px;margin-top:18px}.book-section{break-inside:auto}p,li{line-height:2.05}img{max-width:100%}@page{size:A4;margin:18mm} @media print{body{margin:0;padding:0}}</style></head><body>${body}<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500));<\/script></body></html>`);
+ win.document.close();
+}
+
+function openLibraryBook(id){activeBookId=id;activeNodeId=null;editingNodeId=null;const b=findBook(id);if(!b)return;$('blWorkspace').classList.remove('hidden');$('blEditorPanel').classList.add('hidden');$('blCurrentTitle').textContent=b.title;$('blCurrentMeta').textContent=(b.author||'')+(b.category?' • '+b.category:'');$('blFinishedStatus').textContent=b.finished?'✓ هذا الكتاب مسجل كمكتمل. يمكنك عرضه كاملًا أو تصديره PDF.':'يمكنك تسجيل الكتاب كمكتمل بعد الانتهاء من قراءته.';$('blMarkFinished').textContent=b.finished?'↩ إلغاء علامة الاكتمال':'✓ تحديد أنني أنهيت الكتاب';renderBookTree();$('blReader').innerHTML='<div class="empty">اختر عنوانًا من الفهرس لقراءة محتواه، أو اضغط عرض الكتاب كاملًا.</div>';$('blWorkspace').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderBookTree(){const b=findBook(activeBookId);if(!b)return;let html='';function walk(nodes,depth){for(const n of nodes||[]){const level=Math.min(depth,3);html+=`<div style="padding-right:${depth*12}px;border-right:2px solid #e1eae4;margin:6px 0 6px ${Math.max(0,depth*2)}px"><div class="row" style="gap:5px;align-items:center"><button class="secondary" style="flex:1;text-align:right;min-height:38px;padding:8px 10px;${activeNodeId===n.id?'background:#176b55;color:white':''}" data-bl-read="${n.id}">${esc(n.title)}</button><button class="small secondary" data-bl-edit="${n.id}" title="تحرير">✎</button>${depth<3?`<button class="small secondary" data-bl-child="${n.id}" title="إضافة عنصر تحته">＋</button>`:''}<button class="small danger" data-bl-remove="${n.id}" title="حذف">×</button></div></div>`;walk(n.children||[],depth+1)}}walk(b.nodes||[],0);$('blTree').innerHTML=html||'<p class="hint">لم تضف أبوابًا بعد. اضغط «إضافة باب جديد» للبدء.</p>';
  $('blTree').querySelectorAll('[data-bl-read]').forEach(x=>x.onclick=()=>readLibraryNode(x.dataset.blRead));
  $('blTree').querySelectorAll('[data-bl-edit]').forEach(x=>x.onclick=()=>editLibraryNode(x.dataset.blEdit));
@@ -951,6 +997,9 @@ $('blBack').onclick=()=>{$('blWorkspace').classList.add('hidden');$('blEditorPan
 $('blAddRoot').onclick=()=>{const b=findBook(activeBookId);if(!b)return;const title=prompt('عنوان الباب الجديد:');if(!title||!title.trim())return;const node={id:bookUid(),title:title.trim(),kind:'باب',content:'',children:[]};b.nodes=b.nodes||[];b.nodes.push(node);saveBookLibrary();activeNodeId=node.id;renderBookTree();editLibraryNode(node.id)};
 $('blCancelEdit').onclick=()=>{$('blEditorPanel').classList.add('hidden');editingNodeId=null};
 $('blSaveNode').onclick=saveLibraryNode;
+$('blShowFull').onclick=showWholeLibraryBook;
+$('blExportPdf').onclick=exportLibraryBookPdf;
+$('blMarkFinished').onclick=()=>{const b=findBook(activeBookId);if(!b)return;b.finished=!b.finished;b.finishedAt=b.finished?new Date().toISOString():null;saveBookLibrary();$('blFinishedStatus').textContent=b.finished?'✓ هذا الكتاب مسجل كمكتمل. يمكنك عرضه كاملًا أو تصديره PDF.':'تم إلغاء علامة اكتمال الكتاب.';$('blMarkFinished').textContent=b.finished?'↩ إلغاء علامة الاكتمال':'✓ تحديد أنني أنهيت الكتاب';renderBookLibrary();};
 document.querySelectorAll('[data-bl-cmd]').forEach(btn=>btn.onclick=()=>{ $('blEditor').focus();document.execCommand(btn.dataset.blCmd,false,null)});
 $('blFormat').onchange=e=>{if(e.target.value){$('blEditor').focus();document.execCommand('formatBlock',false,e.target.value);e.target.value=''}};
 $('blImportWord').onclick=()=>$('blWordFile').click();
