@@ -123,6 +123,32 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 .routine-note{margin-top:12px}
 @media(max-width:480px){.routine-item{gap:7px}.routine-time{min-width:90px;font-size:11px}.routine-main strong{font-size:13px}}
 
+
+/* منظّم الأهداف اليومية والأسبوعية */
+.goal-planner{background:linear-gradient(145deg,#f7fbf8,#eef6f1);border:1px solid #dce9df}
+.goal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.goal-tabs button{flex:1;min-width:120px;background:#e5eee8;color:#315b45}
+.goal-tabs button.active{background:var(--green);color:white}
+.goal-progress{height:9px;background:#e1eae3;border-radius:20px;overflow:hidden;margin:8px 0 14px}
+.goal-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4b9b70,#176b55);border-radius:20px;transition:width .2s}
+.goal-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.goal-category{background:#fff;border:1px solid #e0e9e2;border-radius:14px;padding:12px;min-width:0}
+.goal-category h3{font-size:15px;margin:0 0 9px;color:#315b45}
+.goal-add-row{display:flex;gap:6px;align-items:center;margin-bottom:9px}
+.goal-add-row input[type=text]{min-width:0;flex:1;padding:9px;border:1px solid var(--line);border-radius:9px}
+.goal-add-row button{padding:8px 11px;min-height:38px;white-space:nowrap}
+.goal-add-row select{max-width:100px;padding:8px;border:1px solid var(--line);border-radius:9px;background:white}
+.goal-items{display:grid;gap:7px}
+.goal-item{display:flex;align-items:flex-start;gap:8px;padding:8px;border-radius:9px;background:#f5f8f5;font-size:13px;line-height:1.6}
+.goal-item input{margin-top:4px;flex:0 0 auto;width:17px;height:17px;accent-color:#176b55}
+.goal-item .goal-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.goal-item.done .goal-text{text-decoration:line-through;color:#839087}
+.goal-item small{display:block;color:#7b887f;font-size:11px}
+.goal-delete{border:0!important;background:transparent!important;color:#b65a50!important;padding:2px 5px!important;min-height:24px!important}
+.goal-empty{font-size:12px;color:var(--muted);padding:7px 2px}
+.goal-week-caption{font-size:12px;color:var(--muted);margin:4px 0 12px}
+@media(max-width:560px){.goal-category-grid{grid-template-columns:1fr}.goal-add-row select{max-width:92px}}
+
 </style>
 </head>
 <body>
@@ -147,6 +173,24 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 </nav>
 
 <section id="daily">
+
+<div class="panel goal-planner" id="goalPlannerPanel">
+ <div class="section-head"><div><h2>🗓️ منظّم أهدافي ومهامي</h2><p class="hint">اكتب ما تريد إنجازه في كل مجال، وعلّم المهمة عند إتمامها. الحفظ تلقائي.</p></div><span class="pill" id="goalOverallCount">0%</span></div>
+ <div class="goal-tabs"><button type="button" class="active" data-goal-tab="daily">المهام اليومية</button><button type="button" class="secondary" data-goal-tab="weekly">الأهداف الأسبوعية</button></div>
+ <div id="goalDailyView">
+  <div class="hint">مهام تاريخ: <strong id="goalDailyDate"></strong></div>
+  <div class="goal-progress"><span id="goalDailyProgress"></span></div>
+  <p class="hint" id="goalDailyCount">0 من 0 مهام مكتملة</p>
+  <div class="goal-category-grid" id="goalDailyCategories"></div>
+ </div>
+ <div id="goalWeeklyView" hidden>
+  <div class="goal-week-caption" id="goalWeekCaption"></div>
+  <div class="goal-progress"><span id="goalWeeklyProgress"></span></div>
+  <p class="hint" id="goalWeeklyCount">0 من 0 أهداف مكتملة</p>
+  <div class="goal-category-grid" id="goalWeeklyCategories"></div>
+ </div>
+</div>
+
 
 <div class="panel morning-routine" id="morningRoutinePanel">
  <div class="section-head"><div><h2>🌅 برنامجي اليومي من 3 إلى 7 صباحًا</h2><p class="hint">قائمة متابعة ثابتة؛ علّم كل مهمة عند إنجازها، ويُحفظ التقدم لكل يوم على حدة.</p></div><span class="pill" id="routineProgressLabel">0 من 7</span></div>
@@ -601,7 +645,7 @@ $('importFile').onchange=async e=>{
   const imported=JSON.parse(await file.text());
   if(!imported||typeof imported!=='object'||!imported.days||typeof imported.days!=='object')throw new Error('invalid');
   if(!confirm('استعادة النسخة ستستبدل البيانات الحالية. هل تريد المتابعة؟'))return;
-  state={target:Math.max(1,Math.floor(Number(imported.target)||14500)),days:imported.days};
+  state={target:Math.max(1,Math.floor(Number(imported.target)||14500)),days:imported.days,weeklyPlans:imported.weeklyPlans&&typeof imported.weeklyPlans==='object'?imported.weeklyPlans:{}};
   persist(); if(imported.farm && typeof imported.farm==='object') localStorage.setItem(FARM_KEY,JSON.stringify(imported.farm)); if(Array.isArray(imported.englishLog)) localStorage.setItem(ENG_KEY,JSON.stringify(imported.englishLog)); if(imported.bookLibrary && Array.isArray(imported.bookLibrary.books)) localStorage.setItem(BOOK_LIBRARY_KEY,JSON.stringify(imported.bookLibrary)); if(imported.libraryTheme) localStorage.setItem('rahilati_library_theme_v1',imported.libraryTheme); if(typeof imported.libraryBackground==='string') { if(imported.libraryBackground) localStorage.setItem('rahilati_library_bg_v1',imported.libraryBackground); else localStorage.removeItem('rahilati_library_bg_v1'); } alert('تمت استعادة النسخة الاحتياطية بنجاح.'); location.reload();
  }catch(err){alert('ملف النسخة الاحتياطية غير صالح.');}
  e.target.value='';
@@ -926,6 +970,61 @@ $('blWordFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(
  boxes.forEach(box=>box.addEventListener('change',()=>{const d=currentDay();if(!d)return;d.routineDone[box.dataset.routine]=box.checked;persist();render();}));
  dateInput?.addEventListener('change',render);
  render();
+})();
+</script>
+
+
+<script>
+// منظّم المهام اليومية والأهداف الأسبوعية، محفوظ داخل بيانات رحلتي والنسخ الاحتياطية.
+(function(){
+ const panel=document.getElementById('goalPlannerPanel');
+ if(!panel || typeof state==='undefined' || typeof persist!=='function') return;
+ const categories=[
+  {id:'programming',name:'💻 البرمجة'},
+  {id:'labbook',name:'🧪 كتاب التحاليل'},
+  {id:'farmwork',name:'🌳 شغل الأرض'},
+  {id:'seerah',name:'📘 كتاب السيرة'},
+  {id:'hearts',name:'❤️ كتاب أدواء القلوب'},
+  {id:'other',name:'📌 أهداف أخرى'}
+ ];
+ const days=[['sat','السبت'],['sun','الأحد'],['mon','الإثنين'],['tue','الثلاثاء'],['wed','الأربعاء'],['thu','الخميس'],['fri','الجمعة']];
+ const dateInput=document.getElementById('date');
+ const $g=id=>document.getElementById(id);
+ const escG=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function selectedDate(){return dateInput?.value || (typeof localDateKey==='function'?localDateKey():'');}
+ function dayRecord(){const date=selectedDate();if(!date)return null;state.days[date]=state.days[date]||{};state.days[date].goalTasks=Array.isArray(state.days[date].goalTasks)?state.days[date].goalTasks:[];return state.days[date];}
+ function weekInfo(){const date=selectedDate();const d=new Date(date+'T12:00:00');const offset=(d.getDay()+1)%7;d.setDate(d.getDate()-offset);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const end=new Date(d);end.setDate(end.getDate()+6);const fmt=x=>x.getDate()+'/'+(x.getMonth()+1);return {key,start:d,end,caption:'الأسبوع من السبت '+fmt(d)+' إلى الجمعة '+fmt(end)};}
+ function weeklyRecord(){state.weeklyPlans=state.weeklyPlans||{};const info=weekInfo();state.weeklyPlans[info.key]=Array.isArray(state.weeklyPlans[info.key])?state.weeklyPlans[info.key]:[];return state.weeklyPlans[info.key];}
+ function uid(){return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+ function taskCard(cat,mode,items){
+  const isDaily=mode==='daily';
+  const relevant=items.filter(x=>x.category===cat.id);
+  const controls=isDaily
+   ? `<div class="goal-add-row"><input type="text" maxlength="180" placeholder="اكتب مهمة ${cat.name.replace(/^\S+\s/,'')}..." data-goal-input="daily" data-category="${cat.id}"><button type="button" data-goal-add="daily" data-category="${cat.id}">إضافة</button></div>`
+   : `<div class="goal-add-row"><input type="text" maxlength="180" placeholder="اكتب هدف الأسبوع..." data-goal-input="weekly" data-category="${cat.id}"><select aria-label="يوم التنفيذ" data-goal-day="${cat.id}"><option value="any">طوال الأسبوع</option>${days.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><button type="button" data-goal-add="weekly" data-category="${cat.id}">إضافة</button></div>`;
+  const list=relevant.length?relevant.map(x=>`<label class="goal-item ${x.done?'done':''}"><input type="checkbox" data-goal-check="${mode}" data-id="${escG(x.id)}" ${x.done?'checked':''}><span class="goal-text">${escG(x.text)}${!isDaily&&x.day&&x.day!=='any'?`<small>${days.find(d=>d[0]===x.day)?.[1]||''}</small>`:''}</span><button type="button" class="goal-delete" title="حذف المهمة" data-goal-delete="${mode}" data-id="${escG(x.id)}">✕</button></label>`).join(''):'<div class="goal-empty">لا توجد مهام بعد.</div>';
+  return `<section class="goal-category"><h3>${cat.name}</h3>${controls}<div class="goal-items">${list}</div></section>`;
+ }
+ function render(){
+  const d=dayRecord();const daily=d?.goalTasks||[];const dailyDone=daily.filter(x=>x.done).length;
+  $g('goalDailyDate').textContent=selectedDate();$g('goalDailyCategories').innerHTML=categories.map(c=>taskCard(c,'daily',daily)).join('');
+  $g('goalDailyProgress').style.width=(daily.length?dailyDone/daily.length*100:0)+'%';$g('goalDailyCount').textContent=`${dailyDone} من ${daily.length} مهام مكتملة`;
+  const w=weeklyRecord();const wDone=w.filter(x=>x.done).length;const info=weekInfo();$g('goalWeekCaption').textContent=info.caption;
+  $g('goalWeeklyCategories').innerHTML=categories.map(c=>taskCard(c,'weekly',w)).join('');
+  $g('goalWeeklyProgress').style.width=(w.length?wDone/w.length*100:0)+'%';$g('goalWeeklyCount').textContent=`${wDone} من ${w.length} أهداف مكتملة`;
+  const all=daily.length+w.length,done=dailyDone+wDone;$g('goalOverallCount').textContent=(all?Math.round(done/all*100):0)+'% إنجاز';
+ }
+ function setTab(tab){panel.querySelectorAll('[data-goal-tab]').forEach(b=>{const active=b.dataset.goalTab===tab;b.classList.toggle('active',active);b.classList.toggle('secondary',!active)});$g('goalDailyView').hidden=tab!=='daily';$g('goalWeeklyView').hidden=tab!=='weekly';}
+ panel.addEventListener('click',e=>{
+  const tab=e.target.closest('[data-goal-tab]');if(tab){setTab(tab.dataset.goalTab);return;}
+  const add=e.target.closest('[data-goal-add]');if(add){const mode=add.dataset.goalAdd,cat=add.dataset.category,input=panel.querySelector(`[data-goal-input="${mode}"][data-category="${cat}"]`),text=input?.value.trim();if(!text){alert('اكتب المهمة أو الهدف أولًا.');return;}const item={id:uid(),category:cat,text,done:false};if(mode==='daily'){const d=dayRecord();d.goalTasks.push(item);}else{item.day=panel.querySelector(`[data-goal-day="${cat}"]`)?.value||'any';weeklyRecord().push(item);}persist();render();return;}
+  const del=e.target.closest('[data-goal-delete]');if(del){const mode=del.dataset.goalDelete,id=del.dataset.id;if(!confirm('هل تريد حذف هذه المهمة؟'))return;if(mode==='daily'){const d=dayRecord();d.goalTasks=d.goalTasks.filter(x=>x.id!==id);}else{const w=weeklyRecord();state.weeklyPlans[weekInfo().key]=w.filter(x=>x.id!==id);}persist();render();}
+ });
+ panel.addEventListener('change',e=>{const box=e.target.closest('[data-goal-check]');if(!box)return;const mode=box.dataset.goalCheck,id=box.dataset.id;const arr=mode==='daily'?(dayRecord()?.goalTasks||[]):weeklyRecord();const item=arr.find(x=>x.id===id);if(item){item.done=box.checked;persist();render();}});
+ panel.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-goal-input]')){e.preventDefault();const mode=e.target.dataset.goalInput,cat=e.target.dataset.category;panel.querySelector(`[data-goal-add="${mode}"][data-category="${cat}"]`)?.click();}});
+ dateInput?.addEventListener('change',render);
+ const exportButton=document.getElementById('export');if(exportButton)exportButton.addEventListener('click',()=>{state.weeklyPlans=state.weeklyPlans||{};});
+ setTab('daily');render();
 })();
 </script>
 
