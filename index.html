@@ -151,6 +151,39 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 
 
 .whole-book h2{margin-top:28px;border-bottom:1px solid #dce5de;padding-bottom:7px}.whole-book h3{margin-top:22px;color:#315b45}.whole-book h4{margin-top:18px}
+
+/* دفتر دروس الإنجليزية */
+.eng-book{background:linear-gradient(145deg,#f8fbf7,#edf4ee);border:1px solid #dce8df;border-radius:18px;padding:15px}
+.eng-book-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:start}
+.eng-book-list{display:grid;gap:8px;max-height:420px;overflow:auto}
+.eng-lesson-card{border:1px solid #dce7df;background:#fff;border-radius:12px;padding:11px;text-align:right;color:var(--ink);min-height:0}
+.eng-lesson-card.active{border-color:var(--green);background:#edf7f0}
+.eng-reader{background:#fff;border:1px solid #e1e8e2;border-radius:14px;padding:15px;min-height:220px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.eng-reader h4{margin:0 0 8px;color:var(--green)}
+.eng-book .field{margin:9px 0}
+.eng-book-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.eng-book-actions button{flex:1;font-size:12px;padding:9px}
+@media(max-width:560px){.eng-book-grid{grid-template-columns:1fr}.eng-book-list{max-height:240px}}
+
+
+/* متابعة الامتناع عن العادات السلبية */
+.abstinence-intro{background:linear-gradient(145deg,#f6fbf8,#fff);border:1px solid var(--line)}
+.abstinence-form{display:grid;gap:10px}
+.abstinence-card{border:1px solid var(--line);border-radius:17px;overflow:hidden;margin:13px 0;background:#fff}
+.abstinence-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:#f4faf6}
+.abstinence-card-head strong{font-size:16px}
+.abstinence-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px}
+.abstinence-metric{background:#f8fbf9;border:1px solid var(--line);border-radius:14px;padding:14px}
+.abstinence-metric .value{font-size:25px;font-weight:850;color:var(--green);margin-top:6px}
+.abstinence-meta{padding:0 14px 12px;color:var(--muted);font-size:12px;line-height:1.9}
+.abstinence-log{border-top:1px solid var(--line);padding:12px 14px}
+.abstinence-log details summary{cursor:pointer;color:var(--green);font-weight:700}
+.abstinence-log-item{font-size:12px;padding:8px 0;border-bottom:1px solid #edf1ee;line-height:1.7}
+.abstinence-actions{display:flex;gap:7px;flex-wrap:wrap;padding:0 13px 13px}
+.abstinence-actions button{flex:1;min-width:100px;font-size:12px;padding:9px}
+.abstinence-empty{text-align:center;padding:22px;color:var(--muted);line-height:1.9}
+@media(max-width:420px){.abstinence-metrics{gap:7px}.abstinence-metric{padding:11px}.abstinence-metric .value{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -163,7 +196,7 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
 <nav>
 <button class="active" data-page="daily">يومي</button>
 <button data-page="struggle">مخالفة الهوى</button>
- <button data-page="habits">الامتناع عن العادات</button>
+  <button data-page="abstinence">الامتناع عن العادات</button>
 <button data-page="review">محاسبة النفس</button>
 <button data-page="sport">الرياضة</button>
 <button data-page="speech">محاسبة الكلام</button>
@@ -368,25 +401,24 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
  <div class="actions"><button id="saveStruggle">حفظ معركة اليوم</button></div>
 </section>
 
-<section id="habits" hidden>
- <div class="panel">
+
+<section id="abstinence" hidden>
+ <div class="panel abstinence-intro">
   <h2>🚫 الامتناع عن العادات السلبية</h2>
-  <p class="hint">أضف العادات التي تريد تركها، وسيحسب التطبيق مدة الامتناع تلقائيًا لكل عادة بشكل مستقل. تذكّر أن التعثر لا يلغي ما حققته؛ المهم أن تعود وتواصل.</p>
-  <div class="field"><label for="habitName">العادة التي تريد الامتناع عنها</label><input id="habitName" maxlength="100" placeholder="مثال: استخدام فيسبوك أو متابعة الكورة أو تضييع الوقت"></div>
-  <button type="button" id="habitAdd" style="width:100%">＋ إضافة عادة للمتابعة</button>
+  <p class="hint">أضف العادات التي تريد تركها، وسيتابع التطبيق مدة الامتناع عن كل عادة بشكل مستقل. التعثر لا يلغي ما حققته؛ المهم أن تتعلم وتواصل.</p>
+  <div class="abstinence-form">
+   <div class="field"><label for="abHabitName">العادة التي تريد الامتناع عنها</label><input id="abHabitName" maxlength="100" placeholder="مثال: استخدام فيسبوك أو متابعة الكورة أو تضييع الوقت"></div>
+   <button type="button" id="abAddHabit">＋ إضافة عادة للمتابعة</button>
+  </div>
  </div>
  <div class="panel">
-  <div class="section-head"><h2>📅 سجل الامتناع</h2><span class="pill" id="habitCount">0 عادات</span></div>
-  <div id="habitCards"><p class="hint">لم تضف عادات بعد. ابدأ بكتابة أول عادة تريد تركها.</p></div>
+  <div class="section-head"><h2>📅 سجل الامتناع</h2><span class="pill" id="abHabitCount">0 عادات</span></div>
+  <div id="abHabitList"></div>
  </div>
  <div class="panel">
   <h2>📊 إحصائيات الامتناع</h2>
-  <div id="habitStats" class="cards"></div>
-  <p class="hint">يُحسب عدد الأيام المنقضية منذ تاريخ بداية الامتناع أو آخر مرة سجلت فيها الوقوع. وأطول سلسلة تظل محفوظة حتى بعد تسجيل التعثر.</p>
- </div>
- <div class="panel">
-  <h2>🗂️ سجل التعثرات</h2>
-  <div id="habitHistory"><p class="hint">لم يتم تسجيل أي تعثر حتى الآن.</p></div>
+  <div class="cards" id="abStats"></div>
+  <p class="hint">يُحسب يوم الامتناع من تاريخ البداية. عند تسجيل التعثر يُحفظ عدد الأيام التي حققتها وسجل التعثر، ويبدأ عداد جديد لهذه العادة فقط.</p>
  </div>
 </section>
 
@@ -511,6 +543,25 @@ input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-col
   <div class="field"><label>كلمات أو جمل جديدة (اختياري)</label><textarea id="engWords" placeholder="الكلمة بالإنجليزية — معناها بالعربية"></textarea></div>
   <button id="engSave" style="width:100%">حفظ مذاكرة اليوم</button>
  </div>
+ <div class="panel eng-book" id="englishBookPanel">
+  <h2>📚 دفتر دروس الإنجليزية</h2>
+  <p class="hint">احفظ كل درس في مستواه، وارجع إليه وقت المراجعة كأنه فصل في كتابك. الدروس محفوظة على هذا الجهاز.</p>
+  <div class="two">
+   <div class="field"><label for="ebLevel">المستوى</label><select id="ebLevel"><option value="مبتدئ">المستوى الأول — مبتدئ</option><option value="متوسط">المستوى الثاني — متوسط</option><option value="متقدم">المستوى الثالث — متقدم</option></select></div>
+   <div class="field"><label for="ebDate">تاريخ الدرس</label><input id="ebDate" type="date"></div>
+  </div>
+  <div class="field"><label for="ebTitle">عنوان الدرس</label><input id="ebTitle" placeholder="مثال: التعريف بالنفس — Introducing myself"></div>
+  <div class="field"><label for="ebContent">شرح الدرس والأمثلة</label><textarea id="ebContent" rows="6" placeholder="اكتب القاعدة أو الشرح والأمثلة الإنجليزية ومعناها بالعربية..."></textarea></div>
+  <div class="field"><label for="ebVocab">الكلمات الجديدة</label><textarea id="ebVocab" placeholder="I live — أنا أعيش&#10;I work — أنا أعمل"></textarea></div>
+  <div class="field"><label for="ebNotes">ملاحظات وتدريبات</label><textarea id="ebNotes" placeholder="اكتب ملاحظاتك أو واجب المراجعة..."></textarea></div>
+  <div class="eng-book-actions"><button type="button" id="ebSave">حفظ الدرس في الكتاب</button><button type="button" class="secondary" id="ebCancel" hidden>إلغاء التعديل</button></div>
+  <p class="hint" id="ebStatus">كل درس تحفظه سيظهر في فهرس المستوى الخاص به.</p>
+  <div class="field"><label for="ebSearch">بحث في الدروس</label><input id="ebSearch" placeholder="ابحث بعنوان الدرس أو داخل محتواه..."></div>
+  <div class="eng-book-grid">
+   <div><h3>📑 فهرس الدروس</h3><div id="ebIndex" class="eng-book-list"></div></div>
+   <div><h3>📖 قراءة الدرس</h3><article id="ebReader" class="eng-reader">اختر درسًا من الفهرس لعرضه هنا.</article><div class="eng-book-actions"><button type="button" class="secondary" id="ebEdit" disabled>تعديل الدرس</button><button type="button" class="danger" id="ebDelete" disabled>حذف الدرس</button></div></div>
+  </div>
+ </div>
  <div class="panel"><h2>📈 ملخص تعلم الإنجليزية</h2><div id="engStats" class="cards"></div></div>
  <div class="panel"><h2>📖 سجل المذاكرة</h2><div id="engHistory"></div></div>
 </section>
@@ -551,7 +602,7 @@ function total(id){return Object.values(state.days).reduce((a,d)=>a+(Number(d[id
 function switchPage(page){
  document.querySelectorAll('main>section[id]').forEach(s=>s.hidden=s.id!==page);
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- if(page==='history')renderHistory();if(page==='progress')renderProgress();if(page==='analytics')renderAnalytics();if(page==='library')renderBookLibrary();if(page==='habits'&&typeof renderHabits==='function')renderHabits();
+ if(page==='history')renderHistory();if(page==='progress')renderProgress();if(page==='analytics')renderAnalytics();if(page==='library')renderBookLibrary();
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
 function renderHistory(){
@@ -670,7 +721,7 @@ $('save').onclick=()=>{
 };
 $('clear').onclick=()=>{dhikr.forEach(([id])=>$(id).value=0);fields.forEach(id=>{if($(id))$(id).value=''});checks.forEach(id=>$(id).checked=false);renderProgress()};
 $('filterDate').onchange=renderHistory;$('clearFilter').onclick=()=>{$('filterDate').value='';renderHistory()};
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({...state,farm:readFarm(),englishLog:readEnglish(),englishDailyGoals:JSON.parse(localStorage.getItem('english_daily_goals_v1')||'{}'),bookLibrary:readBookLibraryData(),libraryTheme:localStorage.getItem('rahilati_library_theme_v1')||'cream',libraryBackground:localStorage.getItem('rahilati_library_bg_v1')||''},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='daily-journey-backup.json';a.click();URL.revokeObjectURL(url)};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({...state,farm:readFarm(),englishLog:readEnglish(),englishDailyGoals:JSON.parse(localStorage.getItem('english_daily_goals_v1')||'{}'),englishBookLessons:JSON.parse(localStorage.getItem('rahilati_english_lessons_book_v1')||'[]'),bookLibrary:readBookLibraryData(),libraryTheme:localStorage.getItem('rahilati_library_theme_v1')||'cream',libraryBackground:localStorage.getItem('rahilati_library_bg_v1')||'',abstinenceHabits:JSON.parse(localStorage.getItem('rahilati_abstinence_v1')||'[]')},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='daily-journey-backup.json';a.click();URL.revokeObjectURL(url)};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{
  const file=e.target.files&&e.target.files[0]; if(!file)return;
@@ -678,12 +729,12 @@ $('importFile').onchange=async e=>{
   const imported=JSON.parse(await file.text());
   if(!imported||typeof imported!=='object'||!imported.days||typeof imported.days!=='object')throw new Error('invalid');
   if(!confirm('استعادة النسخة ستستبدل البيانات الحالية. هل تريد المتابعة؟'))return;
-  state={target:Math.max(1,Math.floor(Number(imported.target)||14500)),days:imported.days,weeklyPlans:imported.weeklyPlans&&typeof imported.weeklyPlans==='object'?imported.weeklyPlans:{},habits:Array.isArray(imported.habits)?imported.habits:[]};
-  persist(); if(imported.farm && typeof imported.farm==='object') localStorage.setItem(FARM_KEY,JSON.stringify(imported.farm)); if(Array.isArray(imported.englishLog)) localStorage.setItem(ENG_KEY,JSON.stringify(imported.englishLog)); if(imported.englishDailyGoals && typeof imported.englishDailyGoals==='object') localStorage.setItem('english_daily_goals_v1',JSON.stringify(imported.englishDailyGoals)); if(imported.bookLibrary && Array.isArray(imported.bookLibrary.books)) localStorage.setItem(BOOK_LIBRARY_KEY,JSON.stringify(imported.bookLibrary)); if(imported.libraryTheme) localStorage.setItem('rahilati_library_theme_v1',imported.libraryTheme); if(typeof imported.libraryBackground==='string') { if(imported.libraryBackground) localStorage.setItem('rahilati_library_bg_v1',imported.libraryBackground); else localStorage.removeItem('rahilati_library_bg_v1'); } alert('تمت استعادة النسخة الاحتياطية بنجاح.'); location.reload();
+  state={target:Math.max(1,Math.floor(Number(imported.target)||14500)),days:imported.days,weeklyPlans:imported.weeklyPlans&&typeof imported.weeklyPlans==='object'?imported.weeklyPlans:{}};
+  persist(); if(imported.farm && typeof imported.farm==='object') localStorage.setItem(FARM_KEY,JSON.stringify(imported.farm)); if(Array.isArray(imported.englishLog)) localStorage.setItem(ENG_KEY,JSON.stringify(imported.englishLog)); if(imported.englishDailyGoals && typeof imported.englishDailyGoals==='object') localStorage.setItem('english_daily_goals_v1',JSON.stringify(imported.englishDailyGoals)); if(Array.isArray(imported.englishBookLessons)) localStorage.setItem('rahilati_english_lessons_book_v1',JSON.stringify(imported.englishBookLessons)); if(Array.isArray(imported.abstinenceHabits)) localStorage.setItem('rahilati_abstinence_v1',JSON.stringify(imported.abstinenceHabits)); if(imported.bookLibrary && Array.isArray(imported.bookLibrary.books)) localStorage.setItem(BOOK_LIBRARY_KEY,JSON.stringify(imported.bookLibrary)); if(imported.libraryTheme) localStorage.setItem('rahilati_library_theme_v1',imported.libraryTheme); if(typeof imported.libraryBackground==='string') { if(imported.libraryBackground) localStorage.setItem('rahilati_library_bg_v1',imported.libraryBackground); else localStorage.removeItem('rahilati_library_bg_v1'); } alert('تمت استعادة النسخة الاحتياطية بنجاح.'); location.reload();
  }catch(err){alert('ملف النسخة الاحتياطية غير صالح.');}
  e.target.value='';
 };
-$('reset').onclick=()=>{if(confirm('هل أنت متأكد من مسح كل الإنجازات؟ لا يمكن التراجع عن ذلك.')){state={target:14500,days:{}};persist();localStorage.removeItem(FARM_KEY);localStorage.removeItem(BOOK_LIBRARY_KEY);location.reload()}};
+$('reset').onclick=()=>{if(confirm('هل أنت متأكد من مسح كل الإنجازات؟ لا يمكن التراجع عن ذلك.')){state={target:14500,days:{}};persist();localStorage.removeItem(FARM_KEY);localStorage.removeItem(BOOK_LIBRARY_KEY);localStorage.removeItem('rahilati_abstinence_v1');location.reload()}};
 
 // عدادات الأذكار: زيادة/نقصان باللمس مع حفظ فوري لرقم الذكر في سجل اليوم.
 document.querySelectorAll('[data-counter]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -777,6 +828,41 @@ function renderEnglish(){const total=englishLog.reduce((a,x)=>a+(Number(x.minute
 $('engSave').onclick=()=>{const date=$('engDate').value,minutes=Number($('engMinutes').value||0);if(!date)return alert('اختر التاريخ');if(minutes<0||!Number.isFinite(minutes))return alert('راجع مدة التعلم');englishLog.push({id:'e'+Date.now(),date,minutes,skill:$('engSkill').value,learned:$('engLearned').value.trim(),words:$('engWords').value.trim()});saveEnglish();$('engMinutes').value='';$('engLearned').value='';$('engWords').value='';renderEnglish();alert('تم حفظ مذاكرة الإنجليزية');};
 document.addEventListener('click',e=>{const id=e.target.closest('[data-eng-delete]')?.dataset.engDelete;if(!id)return;if(!confirm('تحذف تسجيل المذاكرة؟'))return;englishLog=englishLog.filter(x=>x.id!==id);saveEnglish();renderEnglish();});
 $('engDate').value=localDateKey();renderEnglish();
+
+// دفتر دروس الإنجليزية: كتب مستقلة بحسب المستوى.
+const ENG_BOOK_KEY='rahilati_english_lessons_book_v1';
+let engBookLessons=[];
+let engBookSelected=null;
+let engBookEditing=null;
+try{engBookLessons=JSON.parse(localStorage.getItem(ENG_BOOK_KEY)||'[]');if(!Array.isArray(engBookLessons))engBookLessons=[];}catch(e){engBookLessons=[];}
+function saveEngBook(){localStorage.setItem(ENG_BOOK_KEY,JSON.stringify(engBookLessons));}
+function renderEngBook(){
+ const host=$('ebIndex'),q=($('ebSearch').value||'').trim().toLowerCase();
+ const levels=['مبتدئ','متوسط','متقدم'];
+ const filtered=engBookLessons.filter(x=>!q||[x.title,x.content,x.vocab,x.notes,x.level].join(' ').toLowerCase().includes(q));
+ host.innerHTML=levels.map(level=>{
+  const items=filtered.filter(x=>x.level===level).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  return `<div class="panel" style="margin:0 0 9px;padding:10px"><strong>📘 ${level}</strong><div style="display:grid;gap:6px;margin-top:7px">${items.length?items.map(x=>`<button type="button" class="eng-lesson-card ${engBookSelected===x.id?'active':''}" data-eb-open="${esc(x.id)}"><strong>${esc(x.title)}</strong><small style="display:block;color:#718078;margin-top:4px">${esc(x.date||'')}</small></button>`).join(''):'<p class="hint">لا توجد دروس في هذا المستوى بعد.</p>'}</div></div>`;
+ }).join('');
+ const selected=engBookLessons.find(x=>x.id===engBookSelected);
+ $('ebReader').innerHTML=selected?`<h4>${esc(selected.title)}</h4><p class="hint">${esc(selected.level)} • ${esc(selected.date||'')}</p>${selected.content?`<p>${esc(selected.content)}</p>`:''}${selected.vocab?`<h4>الكلمات الجديدة</h4><p>${esc(selected.vocab)}</p>`:''}${selected.notes?`<h4>ملاحظات وتدريبات</h4><p>${esc(selected.notes)}</p>`:''}`:'اختر درسًا من الفهرس لعرضه هنا.';
+ $('ebEdit').disabled=!selected;$('ebDelete').disabled=!selected;
+}
+function clearEngBookForm(){engBookEditing=null;$('ebTitle').value='';$('ebContent').value='';$('ebVocab').value='';$('ebNotes').value='';$('ebDate').value=localDateKey();$('ebSave').textContent='حفظ الدرس في الكتاب';$('ebCancel').hidden=true;$('ebStatus').textContent='كل درس تحفظه سيظهر في فهرس المستوى الخاص به.';}
+$('ebDate').value=localDateKey();
+$('ebSave').onclick=()=>{
+ const title=$('ebTitle').value.trim();if(!title){alert('اكتب عنوان الدرس أولًا.');return;}
+ const item={id:engBookEditing||('eb'+Date.now()),level:$('ebLevel').value,date:$('ebDate').value||localDateKey(),title,content:$('ebContent').value.trim(),vocab:$('ebVocab').value.trim(),notes:$('ebNotes').value.trim()};
+ if(engBookEditing){const i=engBookLessons.findIndex(x=>x.id===engBookEditing);if(i>=0)engBookLessons[i]=item;}else engBookLessons.push(item);
+ engBookSelected=item.id;saveEngBook();clearEngBookForm();renderEngBook();$('ebStatus').textContent='تم حفظ الدرس في دفتر الإنجليزية.';
+};
+$('ebCancel').onclick=clearEngBookForm;
+$('ebSearch').addEventListener('input',renderEngBook);
+$('ebIndex').addEventListener('click',e=>{const b=e.target.closest('[data-eb-open]');if(!b)return;engBookSelected=b.dataset.ebOpen;renderEngBook();});
+$('ebEdit').onclick=()=>{const x=engBookLessons.find(x=>x.id===engBookSelected);if(!x)return;engBookEditing=x.id;$('ebLevel').value=x.level;$('ebDate').value=x.date;$('ebTitle').value=x.title;$('ebContent').value=x.content||'';$('ebVocab').value=x.vocab||'';$('ebNotes').value=x.notes||'';$('ebSave').textContent='حفظ التعديلات';$('ebCancel').hidden=false;$('ebStatus').textContent='أنت تعدّل درسًا محفوظًا.';document.getElementById('ebTitle').scrollIntoView({behavior:'smooth',block:'center'});};
+$('ebDelete').onclick=()=>{if(!engBookSelected||!confirm('هل تريد حذف هذا الدرس نهائيًا؟'))return;engBookLessons=engBookLessons.filter(x=>x.id!==engBookSelected);engBookSelected=null;saveEngBook();clearEngBookForm();renderEngBook();};
+renderEngBook();
+
 const originalSwitchPage=switchPage;
 switchPage=function(page){originalSwitchPage(page);if(page==='farm')renderFarm();if(page==='language')renderEnglish();};
 </script>
@@ -988,7 +1074,10 @@ function exportLibraryBookPdf(){
  const win=window.open('','_blank');
  if(!win){alert('اسمح بفتح النوافذ المنبثقة حتى تتمكن من تصدير الكتاب PDF.');return;}
  const body=`<header><h1>${esc(b.title)}</h1><p>${esc(b.author||'')}</p>${b.category?`<p>${esc(b.category)}</p>`:''}</header><hr>${bookHtmlNodes(b.nodes||[])}`;
- win.document.open();win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(b.title)}</title><style>body{font-family:Tahoma,Arial,sans-serif;max-width:850px;margin:25px auto;padding:25px;line-height:2;color:#222}header{text-align:center;margin:35px 0 55px}header h1{font-size:28px}h2{font-size:22px;margin-top:35px;border-bottom:1px solid #bbb;padding-bottom:8px}h3{font-size:19px;margin-top:25px}h4{font-size:17px;margin-top:18px}.book-section{break-inside:auto}p,li{line-height:2.05}img{max-width:100%}@page{size:A4;margin:18mm} @media print{body{margin:0;padding:0}}</style></head><body>${body}<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500));<\/script></body></html>`);
+ win.document.open();win.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(b.title)}</title><style>body{font-family:Tahoma,Arial,sans-serif;max-width:850px;margin:25px auto;padding:25px;line-height:2;color:#222}header{text-align:center;margin:35px 0 55px}header h1{font-size:28px}h2{font-size:22px;margin-top:35px;border-bottom:1px solid #bbb;padding-bottom:8px}h3{font-size:19px;margin-top:25px}h4{font-size:17px;margin-top:18px}.book-section{break-inside:auto}p,li{line-height:2.05}img{max-width:100%}@page{size:A4;margin:18mm} @media print{body{margin:0;padding:0}}</style></head><body>${body}<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500));<\/script>
+
+
+</body></html>`);
  win.document.close();
 }
 
@@ -1102,42 +1191,77 @@ $('blWordFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(
 
 
 <script>
-// متابعة العادات السلبية وسلاسل الامتناع؛ البيانات تحفظ داخل نسخة رحلتي الاحتياطية.
+// سجل الامتناع عن العادات السلبية: تخزين مستقل مع تضمينه في النسخة الاحتياطية.
 (function(){
- const $h=id=>document.getElementById(id);
- if(!$h('habitAdd') || typeof state==='undefined' || typeof persist!=='function') return;
- state.habits=Array.isArray(state.habits)?state.habits:[];
- const today=()=>typeof localDateKey==='function'?localDateKey():new Date().toISOString().slice(0,10);
- const dateObj=s=>new Date(String(s)+'T12:00:00');
- const daysBetween=(a,b)=>Math.max(0,Math.floor((dateObj(b)-dateObj(a))/86400000));
- const fmtH=n=>Number(n||0).toLocaleString('ar-EG');
- const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const uid=()=> 'habit_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
- function currentStreak(h){return daysBetween(h.startDate||h.createdDate||today(),today())}
- function bestStreak(h){
-  const dates=(h.events||[]).map(e=>e.date).filter(Boolean).sort();
-  let start=h.createdDate||h.startDate||today(),best=0;
-  dates.forEach(d=>{best=Math.max(best,daysBetween(start,d));start=d;});
-  return Math.max(best,daysBetween(start,today()));
+ const KEY_AB='rahilati_abstinence_v1';
+ const $a=id=>document.getElementById(id);
+ const escA=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const dayNumber=date=>{const [y,m,d]=String(date||'').split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/86400000)};
+ const daysBetween=(a,b)=>Math.max(0,dayNumber(b)-dayNumber(a));
+ const fmt=date=>{if(!date)return '—';const [y,m,d]=date.split('-');return d+'/'+m+'/'+y};
+ let habits=[];
+ try{const saved=JSON.parse(localStorage.getItem(KEY_AB)||'[]');habits=Array.isArray(saved)?saved:[]}catch(e){habits=[]}
+ const persistA=()=>localStorage.setItem(KEY_AB,JSON.stringify(habits));
+ const uidA=()=> 'ab'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ function currentDays(h,now=today()){
+  if(h.lastLapseDate)return daysBetween(h.startDate,now);
+  return Math.max(0,daysBetween(h.startDate,now)+1);
  }
- function renderHabits(){
-  state.habits=Array.isArray(state.habits)?state.habits:[];
-  $h('habitCount').textContent=fmtH(state.habits.length)+' عادات';
-  if(!state.habits.length){$h('habitCards').innerHTML='<p class="hint">لم تضف عادات بعد. اكتب اسم العادة بالأعلى.</p>';$h('habitStats').innerHTML='<div class="stat"><div class="small">العادات المسجلة</div><div class="num">0</div></div>';$h('habitHistory').innerHTML='<p class="hint">لم يتم تسجيل أي تعثر حتى الآن.</p>';return;}
-  $h('habitCards').innerHTML=state.habits.map(h=>{const streak=currentStreak(h),best=bestStreak(h),events=h.events||[];return `<article class="history-day"><div class="history-head"><strong>${safe(h.name)}</strong><span class="pill">${streak===0?'بداية اليوم':'مستمر'}</span></div><div class="history-body"><div class="cards"><div class="stat"><div class="small">مدة الامتناع الحالية</div><div class="num">${fmtH(streak)} يوم</div></div><div class="stat"><div class="small">أطول مدة امتناع</div><div class="num">${fmtH(best)} يوم</div></div></div><p class="hint">بداية السلسلة الحالية: ${safe(h.startDate||h.createdDate||'—')} • مرات التعثر المسجلة: ${fmtH(events.length)}</p><div class="actions"><button type="button" class="danger" data-habit-relapse="${safe(h.id)}">تسجيل الوقوع في العادة</button><button type="button" class="secondary" data-habit-rename="${safe(h.id)}">تعديل الاسم</button><button type="button" class="secondary" data-habit-delete="${safe(h.id)}">حذف العادة</button></div></div></article>`}).join('');
-  const totalEvents=state.habits.reduce((n,h)=>n+(h.events||[]).length,0),longest=Math.max(0,...state.habits.map(bestStreak)),current=state.habits.reduce((n,h)=>n+currentStreak(h),0);
-  $h('habitStats').innerHTML=`<div class="stat"><div class="small">العادات المسجلة</div><div class="num">${fmtH(state.habits.length)}</div></div><div class="stat"><div class="small">إجمالي أيام الامتناع الحالية</div><div class="num">${fmtH(current)}</div></div><div class="stat"><div class="small">أطول سلسلة حققتها</div><div class="num">${fmtH(longest)} يوم</div></div><div class="stat"><div class="small">مرات التعثر المسجلة</div><div class="num">${fmtH(totalEvents)}</div></div>`;
-  const history=[];state.habits.forEach(h=>(h.events||[]).forEach(e=>history.push({name:h.name,date:e.date,note:e.note||''})));history.sort((a,b)=>b.date.localeCompare(a.date));
-  $h('habitHistory').innerHTML=history.length?history.map(e=>`<div class="history-day"><div class="history-head"><strong>${safe(e.name)}</strong><span class="pill">${safe(e.date)}</span></div>${e.note?`<div class="history-body"><p>${safe(e.note)}</p></div>`:''}</div>`).join(''):'<p class="hint">لم يتم تسجيل أي تعثر حتى الآن. أحسنت، وواصل الثبات.</p>';
+ function renderA(){
+  const list=$a('abHabitList');if(!list)return;
+  $a('abHabitCount').textContent=habits.length+' عادات';
+  if(!habits.length)list.innerHTML='<div class="abstinence-empty">لم تضف عادات بعد. ابدأ بعادة واحدة تريد التخلص منها، مثل التصفح بلا هدف أو متابعة المباريات بإفراط.</div>';
+  else list.innerHTML=habits.map(h=>{
+   const current=currentDays(h);h.longestDays=Math.max(Number(h.longestDays)||0,current);
+   const lapses=Array.isArray(h.lapses)?h.lapses:[];
+   return `<article class="abstinence-card" data-ab-card="${escA(h.id)}">
+    <div class="abstinence-card-head"><strong>${escA(h.name)}</strong><span class="pill">${current===0?'بداية جديدة':'مستمر'}</span></div>
+    <div class="abstinence-metrics">
+     <div class="abstinence-metric"><div class="small">مدة الامتناع الحالية</div><div class="value">${current} ${current===1?'يوم':'أيام'}</div></div>
+     <div class="abstinence-metric"><div class="small">أطول مدة امتناع</div><div class="value">${h.longestDays||0} ${h.longestDays===1?'يوم':'أيام'}</div></div>
+    </div>
+    <div class="abstinence-meta">بداية السلسلة الحالية: ${fmt(h.startDate)} · مرات التعثر المسجلة: ${lapses.length}</div>
+    <div class="abstinence-actions">
+     <button type="button" class="danger" data-ab-lapse="${escA(h.id)}">تسجيل تعثر</button>
+     <button type="button" class="secondary" data-ab-rename="${escA(h.id)}">تعديل الاسم</button>
+     <button type="button" class="secondary" data-ab-delete="${escA(h.id)}">حذف العادة</button>
+    </div>
+    <div class="abstinence-log"><details><summary>📁 سجل التعثرات (${lapses.length})</summary>${lapses.length?lapses.slice().reverse().map(x=>`<div class="abstinence-log-item">التاريخ: ${fmt(x.date)} · السلسلة السابقة: ${Number(x.days)||0} يوم${x.note?' · '+escA(x.note):''}</div>`).join(''):'<p class="hint">لم يتم تسجيل أي تعثر حتى الآن. أحسنت الاستمرار.</p>'}</details></div>
+   </article>`;
+  }).join('');
+  const totalCurrent=habits.reduce((n,h)=>n+currentDays(h),0);
+  const best=habits.reduce((n,h)=>Math.max(n,Number(h.longestDays)||0),0);
+  const lapses=habits.reduce((n,h)=>n+(Array.isArray(h.lapses)?h.lapses.length:0),0);
+  $a('abStats').innerHTML=[
+   ['العادات المسجلة',habits.length],['إجمالي أيام الامتناع الحالية',totalCurrent],['أطول سلسلة حققتها',best+' يوم'],['مرات التعثر المسجلة',lapses]
+  ].map(([label,value])=>`<div class="stat"><div class="small">${label}</div><div class="num">${value}</div></div>`).join('');
+  persistA();
  }
- $h('habitAdd').addEventListener('click',()=>{const name=$h('habitName').value.trim();if(!name)return alert('اكتب اسم العادة أولًا.');if(state.habits.some(h=>h.name.trim().toLowerCase()===name.toLowerCase()))return alert('هذه العادة موجودة بالفعل.');state.habits.push({id:uid(),name,createdDate:today(),startDate:today(),events:[]});$h('habitName').value='';persist();renderHabits();});
- $h('habitName').addEventListener('keydown',e=>{if(e.key==='Enter')$h('habitAdd').click()});
- $h('habitCards').addEventListener('click',e=>{
-  const rel=e.target.closest('[data-habit-relapse]');if(rel){const h=state.habits.find(x=>x.id===rel.dataset.habitRelapse);if(!h)return;const note=prompt('يمكنك كتابة سبب التعثر أو ملاحظة تساعدك على تجنبه لاحقًا (اختياري):') ;if(note===null)return;if(!confirm('سيُسجّل اليوم كتاريخ تعثر وتبدأ سلسلة الامتناع من جديد. هل تريد المتابعة؟'))return;h.events=Array.isArray(h.events)?h.events:[];h.events.push({date:today(),note:note.trim()});h.startDate=today();persist();renderHabits();return;}
-  const ren=e.target.closest('[data-habit-rename]');if(ren){const h=state.habits.find(x=>x.id===ren.dataset.habitRename);if(!h)return;const name=prompt('اكتب الاسم الجديد للعادة:',h.name);if(name===null||!name.trim())return;h.name=name.trim();persist();renderHabits();return;}
-  const del=e.target.closest('[data-habit-delete]');if(del){const h=state.habits.find(x=>x.id===del.dataset.habitDelete);if(!h)return;if(!confirm('حذف هذه العادة وسجل التعثرات الخاص بها؟ لا يمكن التراجع عن ذلك.'))return;state.habits=state.habits.filter(x=>x.id!==h.id);persist();renderHabits();}
+ $a('abAddHabit')?.addEventListener('click',()=>{
+  const name=$a('abHabitName').value.trim();if(!name){alert('اكتب اسم العادة أولًا.');return}
+  if(habits.some(h=>h.name.trim().toLowerCase()===name.toLowerCase())){alert('هذه العادة موجودة بالفعل.');return}
+  habits.push({id:uidA(),name,startDate:today(),longestDays:0,lapses:[],createdAt:new Date().toISOString()});
+  $a('abHabitName').value='';persistA();renderA();
  });
- renderHabits();
+ $a('abHabitName')?.addEventListener('keydown',e=>{if(e.key==='Enter')$a('abAddHabit').click()});
+ $a('abHabitList')?.addEventListener('click',e=>{
+  const lapse=e.target.closest('[data-ab-lapse]');
+  if(lapse){
+   const h=habits.find(x=>x.id===lapse.dataset.abLapse);if(!h)return;
+   const count=currentDays(h);
+   if(!confirm('هل تريد تسجيل التعثر في عادة «'+h.name+'»؟ سيتم حفظ '+count+' يوم كسلسلة سابقة وبدء عداد جديد لهذه العادة فقط.'))return;
+   h.longestDays=Math.max(Number(h.longestDays)||0,count);
+   h.lapses=Array.isArray(h.lapses)?h.lapses:[];
+   h.lapses.push({date:today(),days:count});
+   h.startDate=today();h.lastLapseDate=today();persistA();renderA();return;
+  }
+  const rename=e.target.closest('[data-ab-rename]');
+  if(rename){const h=habits.find(x=>x.id===rename.dataset.abRename);if(!h)return;const name=prompt('اكتب الاسم الجديد للعادة:',h.name);if(name&&name.trim()){h.name=name.trim();persistA();renderA()}return}
+  const del=e.target.closest('[data-ab-delete]');
+  if(del){const h=habits.find(x=>x.id===del.dataset.abDelete);if(!h)return;if(confirm('هل تريد حذف عادة «'+h.name+'» وسجلها؟')){habits=habits.filter(x=>x.id!==h.id);persistA();renderA()}}
+ });
+ renderA();
 })();
 </script>
 
