@@ -1,14 +1,15 @@
 
 
-const CACHE_NAME = "rahilati-pwa-v6";
-
+const CACHE_NAME = "rahilati-pwa-v7";
 const CORE_FILES = [
   "./",
   "./index.html",
+  "./style.css",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
+
 
 // تثبيت النسخة الجديدة
 self.addEventListener("install", event => {
