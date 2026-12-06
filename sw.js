@@ -1,6 +1,6 @@
 
 
-const CACHE_NAME = "rahilati-pwa-v7";
+const CACHE_NAME = "rahilati-pwa-v8";
 const CORE_FILES = [
   "./",
   "./index.html",
